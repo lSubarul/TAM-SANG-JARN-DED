@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปคำสั่งซื้อ | TAM SANG JARN DED</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="order.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="index.html" class="logo">
+            TAM SANG <span>JARN DED.</span>
+        </a>
+
+        <a href="index.html#menu" class="back-link">
+            ← กลับไปเลือกอาหาร
+        </a>
+    </div>
+</header>
+
+<main class="order-page">
+    <div class="container">
+
+        <div class="order-heading">
+            <p class="small-title">YOUR ORDER</p>
+            <h1>สรุปคำสั่งซื้อ</h1>
+            <p>ตรวจสอบรายการอาหารและยอดชำระก่อนยืนยันคำสั่งซื้อ</p>
+        </div>
+
+        <div class="order-layout">
+
+            <section class="order-items-box">
+                <h2>รายการอาหารของคุณ</h2>
+                <div id="orderItems"></div>
+            </section>
+
+            <aside class="order-summary">
+                <h2>สรุปราคา</h2>
+
+                <div id="priceDetails"></div>
+
+                <div class="summary-line">
+                    <span>รวมสินค้า</span>
+                    <strong id="orderSubtotal">0 บาท</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>ค่าจัดส่ง</span>
+                    <strong id="orderShipping">0 บาท</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>ยอดรวมทั้งหมด</span>
+                    <strong id="orderTotal">0 บาท</strong>
+                </div>
+
+                <button class="main-button full-button" id="showCustomerForm">
+                    ดำเนินการกรอกข้อมูล
+                </button>
+
+                <a href="index.html#menu" class="continue-link">
+                    เลือกอาหารเพิ่มเติม
+                </a>
+            </aside>
+
+        </div>
+
+        <section class="customer-form-box" id="customerFormBox">
+            <h2>ข้อมูลสำหรับจัดส่ง</h2>
+            <p>กรุณากรอกข้อมูลให้ครบถ้วนก่อนยืนยันคำสั่งซื้อ</p>
+
+            <form id="customerForm">
+
+                <label for="customerName">ชื่อผู้ซื้อ</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="กรอกชื่อ-นามสกุล"
+                    required
+                >
+
+                <label for="customerPhone">เบอร์โทรศัพท์</label>
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="กรอกเบอร์โทรศัพท์"
+                    pattern="[0-9]{9,10}"
+                    required
+                >
+
+                <label for="customerAddress">ที่อยู่จัดส่ง</label>
+                <textarea
+                    id="customerAddress"
+                    placeholder="บ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด รหัสไปรษณีย์"
+                    required
+                ></textarea>
+
+                <label for="paymentMethod">วิธีชำระเงิน</label>
+                <select id="paymentMethod" required>
+                    <option value="">เลือกวิธีชำระเงิน</option>
+                    <option value="เงินสดปลายทาง">เงินสดปลายทาง</option>
+                    <option value="โอนเงินผ่านธนาคาร">โอนเงินผ่านธนาคาร</option>
+                    <option value="PromptPay">PromptPay</option>
+                </select>
+
+                <button type="submit" class="main-button full-button">
+                    ยืนยันคำสั่งซื้อ
+                </button>
+
+            </form>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <div class="copyright">
+        © 2026 TAM SANG JARN DED. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="order.js"></script>
+
+</body>
+</html>

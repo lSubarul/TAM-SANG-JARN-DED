@@ -113,6 +113,9 @@ const translations = {
         drinks: "เครื่องดื่ม",
         aboutTitle: "เรื่องราวของร้านตามสั่งจานเด็ด",
         aboutDescription: "เราอยากให้ทุกมื้ออาหารเป็นมื้อที่พิเศษ ด้วยวัตถุดิบสดใหม่ ปรุงอาหารอย่างใส่ใจ และมีเมนูหลากหลายให้เลือกในราคาที่เข้าถึงง่าย",
+        openingHours: "เวลาเปิดให้บริการ",
+        weekdays: "วันจันทร์ - วันศุกร์",
+        weekends: "วันเสาร์ - วันอาทิตย์",
         reviewTitle: "เสียงจากลูกค้า",
         writeReview: "เขียนรีวิวของคุณ",
         yourName: "ชื่อของคุณ",
@@ -179,6 +182,9 @@ const translations = {
         drinks: "Drinks",
         aboutTitle: "About Tam Sang Jarn Ded",
         aboutDescription: "We want every meal to be special with fresh ingredients, carefully prepared food, and a variety of delicious dishes at affordable prices.",
+        openingHours: "Opening Hours",
+        weekdays: "Monday - Friday",
+        weekends: "Saturday - Sunday",
         reviewTitle: "Customer Reviews",
         writeReview: "Write Your Review",
         yourName: "Your Name",
@@ -518,8 +524,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
         return;
     }
 
-    document.getElementById("cartOverlay").classList.remove("show");
-    document.getElementById("checkoutModal").classList.add("show");
+    window.location.href = "order.html";
 });
 
 document.getElementById("closeCheckout").addEventListener("click", () => {

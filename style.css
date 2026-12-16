@@ -849,3 +849,44 @@ footer {
         height: 50px;
     }
 }
+/* Opening Hours */
+.opening-hours {
+    margin-top: 20px;
+    padding: 17px 20px;
+    background: white;
+    border-radius: 10px;
+    max-width: 430px;
+}
+
+.opening-hours h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #e67e22;
+}
+
+.opening-hours p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.opening-hours p span {
+    white-space: nowrap;
+}
+
+.opening-hours strong {
+    white-space: nowrap;
+    color: #333;
+}
+
+@media (max-width: 600px) {
+    .opening-hours {
+        text-align: left;
+    }
+
+    .opening-hours p {
+        font-size: 13px;
+    }
+}
