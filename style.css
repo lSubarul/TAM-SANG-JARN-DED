@@ -38,10 +38,11 @@ header {
 }
 
 .navbar {
-    height: 75px;
+    min-height: 75px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
 }
 
 .logo {
@@ -49,6 +50,7 @@ header {
     font-weight: 700;
     color: #222;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .logo span, footer span {
@@ -57,7 +59,7 @@ header {
 
 nav {
     display: flex;
-    gap: 28px;
+    gap: 25px;
 }
 
 nav a {
@@ -65,18 +67,47 @@ nav a {
     color: #333;
     font-size: 15px;
     transition: 0.2s;
+    white-space: nowrap;
 }
 
 nav a:hover {
     color: #e67e22;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#languageSelect {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 9px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+}
+
+#languageSelect:focus {
+    border-color: #e67e22;
+}
+
 .cart-button {
     border: 1px solid #ddd;
     background: white;
-    padding: 9px 15px;
+    padding: 9px 13px;
     border-radius: 7px;
     font-size: 14px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.cart-button:hover {
+    border-color: #e67e22;
+    color: #e67e22;
 }
 
 #cartCount {
@@ -103,6 +134,7 @@ nav a:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 40px;
 }
 
 .hero-text {
@@ -125,6 +157,11 @@ nav a:hover {
 
 .hero h1 span {
     color: #e67e22;
+}
+
+.hero h1 span[data-i18n="heroLine1"],
+.hero h1 span[data-i18n="heroLine2"] {
+    color: #252525;
 }
 
 .hero-text > p:not(.small-title) {
@@ -153,6 +190,7 @@ nav a:hover {
 .hero-image {
     width: 350px;
     height: 350px;
+    min-width: 280px;
     border-radius: 50%;
     background: #f0d6b7;
     display: flex;
@@ -173,6 +211,7 @@ nav a:hover {
     padding: 12px 22px;
     border-radius: 30px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    white-space: nowrap;
 }
 
 .section {
@@ -184,6 +223,7 @@ nav a:hover {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 30px;
+    gap: 15px;
 }
 
 .section-heading h2 {
@@ -193,6 +233,7 @@ nav a:hover {
 .more-link {
     color: #e67e22;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .food-grid {
@@ -242,6 +283,7 @@ nav a:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
 }
 
 .food-price {
@@ -256,6 +298,8 @@ nav a:hover {
     color: white;
     border-radius: 6px;
     padding: 9px 15px;
+    transition: 0.2s;
+    white-space: nowrap;
 }
 
 .add-button:hover {
@@ -289,10 +333,16 @@ nav a:hover {
     outline: none;
     font-size: 14px;
     width: 100%;
+    background: white;
 }
 
 .menu-tools input:focus,
-.menu-tools select:focus {
+.menu-tools select:focus,
+.review-form-box input:focus,
+.review-form-box select:focus,
+.review-form-box textarea:focus,
+.modal-box input:focus,
+.modal-box textarea:focus {
     border-color: #e67e22;
 }
 
@@ -309,6 +359,7 @@ nav a:hover {
     padding: 9px 18px;
     border-radius: 25px;
     color: #555;
+    transition: 0.2s;
 }
 
 .category-btn.active,
@@ -348,6 +399,7 @@ nav a:hover {
 
 .rating-summary {
     text-align: right;
+    white-space: nowrap;
 }
 
 .rating-summary strong {
@@ -403,6 +455,7 @@ nav a:hover {
     padding: 20px;
     border: 1px solid #eee;
     border-radius: 10px;
+    background: white;
 }
 
 .review-card h4 {
@@ -417,6 +470,7 @@ nav a:hover {
 .review-card p {
     color: #777;
     font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
 footer {
@@ -429,6 +483,7 @@ footer {
     display: flex;
     justify-content: space-between;
     padding-bottom: 35px;
+    gap: 25px;
 }
 
 .footer-content p {
@@ -474,6 +529,7 @@ footer {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
+    gap: 15px;
 }
 
 .cart-header button,
@@ -505,11 +561,12 @@ footer {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 .quantity-control button {
-    width: 25px;
-    height: 25px;
+    width: 28px;
+    height: 28px;
     border: 1px solid #ddd;
     background: white;
     border-radius: 5px;
@@ -524,6 +581,7 @@ footer {
     display: flex;
     justify-content: space-between;
     margin-bottom: 12px;
+    gap: 10px;
 }
 
 .total {
@@ -548,6 +606,8 @@ footer {
     border-radius: 12px;
     width: 450px;
     max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
     position: relative;
 }
 
@@ -570,7 +630,30 @@ footer {
     top: 15px;
 }
 
+@media (max-width: 1050px) {
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .cart-button {
+        padding: 8px 10px;
+    }
+}
+
 @media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
     nav {
         gap: 12px;
     }
@@ -582,6 +665,7 @@ footer {
     .hero-image {
         width: 280px;
         height: 280px;
+        min-width: 230px;
     }
 
     .food-grid {
@@ -591,7 +675,9 @@ footer {
 
 @media (max-width: 600px) {
     .navbar {
-        height: 65px;
+        min-height: 65px;
+        height: auto;
+        flex-wrap: wrap;
     }
 
     .logo {
@@ -618,8 +704,17 @@ footer {
         display: flex;
     }
 
+    .nav-actions {
+        gap: 5px;
+    }
+
     .cart-button {
-        padding: 7px 9px;
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    #languageSelect {
+        padding: 7px 6px;
         font-size: 12px;
     }
 
@@ -640,6 +735,7 @@ footer {
     .hero-image {
         width: 230px;
         height: 230px;
+        min-width: 230px;
     }
 
     .food-circle {
@@ -685,5 +781,71 @@ footer {
     .footer-content {
         flex-direction: column;
         gap: 25px;
+    }
+
+    .cart-panel {
+        padding: 18px;
+    }
+
+    .modal-box {
+        padding: 25px 20px;
+    }
+}
+
+/* Search menu */
+.menu-tools {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    width: 100%;
+}
+
+.menu-tools #searchInput {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 52px;
+    padding: 0 18px;
+    font-size: 17px;
+    font-weight: 400;
+    color: #252525 !important;
+    -webkit-text-fill-color: #252525;
+    background: #fff;
+    caret-color: #e67e22;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.menu-tools #searchInput::placeholder {
+    color: #999;
+    -webkit-text-fill-color: #999;
+    opacity: 1;
+}
+
+.menu-tools #searchInput:focus {
+    border-color: #e67e22;
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.12);
+}
+
+.menu-tools #sortSelect {
+    flex: 0 0 210px;
+    width: 210px;
+    height: 52px;
+    font-size: 15px;
+    color: #252525;
+    background: #fff;
+}
+
+@media (max-width: 600px) {
+    .menu-tools {
+        flex-direction: column;
+    }
+
+    .menu-tools #searchInput,
+    .menu-tools #sortSelect {
+        width: 100%;
+        flex: none;
+        height: 50px;
     }
 }
