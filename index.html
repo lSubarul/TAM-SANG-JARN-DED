@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAM SANG JARN DED | ตามสั่งจานเด็ด</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">TAM SANG <span>JARN DED.</span></a>
+
+            <button class="menu-toggle" id="mobileMenu">☰</button>
+
+            <nav id="mainNav">
+                <a href="#home">หน้าแรก</a>
+                <a href="#popular">เมนูยอดนิยม</a>
+                <a href="#menu">เมนูอาหาร</a>
+                <a href="#about">เกี่ยวกับเรา</a>
+                <a href="#reviews">รีวิว</a>
+            </nav>
+
+            <button class="cart-button" id="accountBtn">เข้าสู่ระบบ</button>
+            <button class="cart-button" id="cartButton">
+                ตะกร้า <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <p class="small-title">WELCOME TO TAM SANG JARN DED</p>
+                    <h1>หิวเมื่อไหร่<br>ก็แวะมา <span>ตามสั่งจานเด็ด</span></h1>
+                    <p>อร่อยทุกจาน สดใหม่ทุกวัน เลือกเมนูที่ชอบ แล้วให้เราทำความอร่อยถึงมือคุณ</p>
+                    <a href="#menu" class="main-button">เลือกเมนูอาหาร</a>
+                </div>
+                <div class="hero-image">
+                    <div class="food-circle">🍳</div>
+                    <div class="food-label">อร่อย สดใหม่ ทุกจาน</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="popular">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="small-title">OUR FAVORITES</p>
+                        <h2>เมนูยอดนิยม</h2>
+                    </div>
+                    <a href="#menu" class="more-link">ดูเมนูทั้งหมด →</a>
+                </div>
+
+                <div class="food-grid" id="popularGrid"></div>
+            </div>
+        </section>
+
+        <section class="section menu-section" id="menu">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="small-title">OUR MENU</p>
+                        <h2>เมนูอาหารทั้งหมด</h2>
+                    </div>
+                </div>
+
+                <div class="menu-tools">
+                    <input type="text" id="searchInput" placeholder="ค้นหาเมนูอาหาร...">
+
+                    <select id="sortSelect">
+                        <option value="default">เรียงตามปกติ</option>
+                        <option value="low">ราคาน้อยไปมาก</option>
+                        <option value="high">ราคามากไปน้อย</option>
+                    </select>
+                </div>
+
+                <div class="category-list">
+                    <button class="category-btn active" data-category="ทั้งหมด">ทั้งหมด</button>
+                    <button class="category-btn" data-category="อาหารจานเดียว">อาหารจานเดียว</button>
+                    <button class="category-btn" data-category="เมนูเส้น">เมนูเส้น</button>
+                    <button class="category-btn" data-category="กับข้าว">กับข้าว</button>
+                    <button class="category-btn" data-category="ของหวาน">ของหวาน</button>
+                    <button class="category-btn" data-category="เครื่องดื่ม">เครื่องดื่ม</button>
+                </div>
+
+                <div class="food-grid" id="menuGrid"></div>
+            </div>
+        </section>
+
+        <section class="section about-section" id="about">
+            <div class="container about-content">
+                <div class="about-icon">🍽️</div>
+                <div>
+                    <p class="small-title">ABOUT US</p>
+                    <h2>เรื่องราวของร้านตามสั่งจานเด็ด</h2>
+                    <p>เราอยากให้ทุกมื้ออาหารเป็นมื้อที่พิเศษ ด้วยวัตถุดิบสดใหม่ ปรุงอาหารอย่างใส่ใจ และมีเมนูหลากหลายให้เลือกในราคาที่เข้าถึงง่าย</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="reviews">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="small-title">CUSTOMER REVIEWS</p>
+                        <h2>เสียงจากลูกค้า</h2>
+                    </div>
+                    <div class="rating-summary">
+                        <strong id="averageRating">5.0</strong>
+                        <span>★</span>
+                        <p id="reviewCount">0 รีวิว</p>
+                    </div>
+                </div>
+
+                <div class="review-layout">
+                    <div class="review-form-box">
+                        <h3>เขียนรีวิวของคุณ</h3>
+                        <form id="reviewForm">
+                            <input type="text" id="reviewName" placeholder="ชื่อของคุณ" required>
+                            <select id="reviewRating" required>
+                                <option value="5">★★★★★ 5 ดาว</option>
+                                <option value="4">★★★★ 4 ดาว</option>
+                                <option value="3">★★★ 3 ดาว</option>
+                                <option value="2">★★ 2 ดาว</option>
+                                <option value="1">★ 1 ดาว</option>
+                            </select>
+                            <textarea id="reviewMessage" placeholder="เขียนความคิดเห็น..." required></textarea>
+                            <button type="submit" class="main-button">ส่งรีวิว</button>
+                        </form>
+                    </div>
+
+                    <div class="review-list" id="reviewList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h2>TAM SANG <span>JARN DED.</span></h2>
+                <p>อร่อยทุกจาน ถูกใจทุกมื้อ</p>
+            </div>
+            <div>
+                <p>ติดต่อเรา</p>
+                <p>โทร. 000-000-0000</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 TAM SANG JARN DED. All Rights Reserved.</div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h2>ตะกร้าสินค้า</h2>
+                <button id="closeCart">✕</button>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-footer">
+                <div class="price-row">
+                    <span>รวมสินค้า</span>
+                    <span id="cartSubtotal">0 บาท</span>
+                </div>
+                <div class="price-row">
+                    <span>ค่าจัดส่ง</span>
+                    <span>20 บาท</span>
+                </div>
+                <div class="price-row total">
+                    <span>ยอดรวม</span>
+                    <span id="cartTotal">0 บาท</span>
+                </div>
+                <button class="main-button full-button" id="checkoutBtn">สั่งซื้อสินค้า</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeCheckout">✕</button>
+            <h2>ยืนยันคำสั่งซื้อ</h2>
+            <p>ยอดชำระทั้งหมด <strong id="checkoutTotal">0 บาท</strong></p>
+            <form id="checkoutForm">
+                <input type="text" id="customerName" placeholder="ชื่อผู้รับสินค้า" required>
+                <input type="tel" id="customerPhone" placeholder="เบอร์โทรศัพท์" required>
+                <textarea id="customerAddress" placeholder="ที่อยู่จัดส่ง" required></textarea>
+                <button type="submit" class="main-button full-button">ยืนยันการสั่งซื้อ</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
