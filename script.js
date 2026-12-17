@@ -505,7 +505,12 @@ document.addEventListener("click", event => {
 });
 
 document.getElementById("cartButton").addEventListener("click", () => {
-    document.getElementById("cartOverlay").classList.add("show");
+    if (cart.length === 0) {
+        alert(t("emptyCartAlert"));
+        return;
+    }
+
+    window.location.href = "order.html";
 });
 
 document.getElementById("closeCart").addEventListener("click", () => {

@@ -1,0 +1,153 @@
+
+.payment-page {
+    min-height: 75vh;
+    padding: 45px 0 70px;
+    background: #fff;
+}
+
+.payment-header {
+    margin-bottom: 25px;
+}
+
+.payment-header a {
+    color: #e67e22;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.payment-header h2 {
+    font-size: 27px;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.payment-header p {
+    color: #888;
+    font-size: 14px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 850px;
+}
+
+.payment-card {
+    display: block;
+    cursor: pointer;
+}
+
+.payment-card input {
+    display: none;
+}
+
+.payment-card-content {
+    min-height: 105px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.2s;
+    position: relative;
+}
+
+.payment-card-content:hover {
+    border-color: #e67e22;
+    background: #fffaf5;
+}
+
+.payment-card input:checked + .payment-card-content {
+    border: 2px solid #e67e22;
+    background: #fff8f0;
+}
+
+.payment-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 9px;
+    background: #f8f5f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.payment-card-content h3 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.payment-card-content p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.payment-check {
+    margin-left: auto;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    flex-shrink: 0;
+}
+
+.payment-card input:checked + .payment-card-content .payment-check {
+    background: #e67e22;
+    border-color: #e67e22;
+    color: white;
+}
+
+.payment-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.back-payment-button {
+    padding: 12px 25px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.back-payment-button:hover {
+    border-color: #e67e22;
+    color: #e67e22;
+}
+
+@media (max-width: 600px) {
+    .payment-page {
+        padding: 30px 0 50px;
+    }
+
+    .payment-header h2 {
+        font-size: 22px;
+    }
+
+    .payment-options {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-card-content {
+        min-height: 90px;
+    }
+
+    .payment-actions {
+        flex-direction: column-reverse;
+    }
+
+    .payment-actions button {
+        width: 100%;
+    }
+}

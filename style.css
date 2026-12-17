@@ -890,3 +890,6 @@ footer {
         font-size: 13px;
     }
 }
+.cart-overlay {
+    display: none !important;
+}

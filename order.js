@@ -1,66 +1,28 @@
+
 const foods = [
-    {
-        id: 1,
-        name: "ข้าวกะเพราหมูสับ",
-        price: 55,
-        emoji: "🍛"
-    },
-    {
-        id: 2,
-        name: "ข้าวไข่เจียวหมูสับ",
-        price: 45,
-        emoji: "🍳"
-    },
-    {
-        id: 3,
-        name: "ข้าวผัดกุ้ง",
-        price: 65,
-        emoji: "🍤"
-    },
-    {
-        id: 4,
-        name: "ผัดซีอิ๊วหมู",
-        price: 55,
-        emoji: "🍜"
-    },
-    {
-        id: 5,
-        name: "ราดหน้าหมู",
-        price: 55,
-        emoji: "🥘"
-    },
-    {
-        id: 6,
-        name: "ต้มยำกุ้ง",
-        price: 85,
-        emoji: "🍲"
-    },
-    {
-        id: 7,
-        name: "ผัดผักรวม",
-        price: 50,
-        emoji: "🥦"
-    },
-    {
-        id: 8,
-        name: "ไอศกรีมวานิลลา",
-        price: 35,
-        emoji: "🍨"
-    },
-    {
-        id: 9,
-        name: "ชาไทย",
-        price: 30,
-        emoji: "🧋"
-    }
+    { id: 1, name: "ข้าวกะเพราหมูสับ", price: 55, emoji: "🍛", popular: true },
+    { id: 2, name: "ข้าวไข่เจียวหมูสับ", price: 45, emoji: "🍳", popular: true },
+    { id: 3, name: "ข้าวผัดกุ้ง", price: 65, emoji: "🍤", popular: true },
+    { id: 4, name: "ผัดซีอิ๊วหมู", price: 55, emoji: "🍜", popular: false },
+    { id: 5, name: "ราดหน้าหมู", price: 55, emoji: "🥘", popular: false },
+    { id: 6, name: "ต้มยำกุ้ง", price: 85, emoji: "🍲", popular: true },
+    { id: 7, name: "ผัดผักรวม", price: 50, emoji: "🥦", popular: false },
+    { id: 8, name: "ไอศกรีมวานิลลา", price: 35, emoji: "🍨", popular: false },
+    { id: 9, name: "ชาไทย", price: 30, emoji: "🧋", popular: true }
 ];
 
 const SHIPPING_FEE = 20;
 
 let cart = JSON.parse(localStorage.getItem("tamSangCart")) || [];
+let address = JSON.parse(localStorage.getItem("tamSangAddress")) || {};
+let selectedPayment = localStorage.getItem("tamSangPayment") || "";
+
+function saveCart() {
+    localStorage.setItem("tamSangCart", JSON.stringify(cart));
+}
 
 function formatPrice(price) {
-    return `${price.toLocaleString("th-TH")} บาท`;
+    return price.toLocaleString("th-TH") + " บาท";
 }
 
 function getFood(id) {
@@ -70,10 +32,7 @@ function getFood(id) {
 function getSubtotal() {
     return cart.reduce((total, item) => {
         const food = getFood(item.id);
-
-        if (!food) return total;
-
-        return total + food.price * item.quantity;
+        return total + (food ? food.price * item.quantity : 0);
     }, 0);
 }
 
@@ -83,23 +42,15 @@ function getItemCount() {
 
 function renderOrder() {
     const orderItems = document.getElementById("orderItems");
-    const priceDetails = document.getElementById("priceDetails");
 
-    cart = cart.filter(item => {
-        return getFood(item.id) && Number(item.quantity) > 0;
-    });
-
-    localStorage.setItem("tamSangCart", JSON.stringify(cart));
+    cart = cart.filter(item => getFood(item.id) && item.quantity > 0);
+    saveCart();
 
     if (cart.length === 0) {
         alert("ไม่มีสินค้าในตะกร้า กรุณาเลือกอาหารก่อน");
         window.location.href = "index.html";
         return;
     }
-
-    const subtotal = getSubtotal();
-    const shipping = getItemCount() > 0 ? SHIPPING_FEE : 0;
-    const total = subtotal + shipping;
 
     orderItems.innerHTML = cart.map(item => {
         const food = getFood(item.id);
@@ -113,7 +64,21 @@ function renderOrder() {
 
                 <div class="order-product-info">
                     <h3>${food.name}</h3>
-                    <p>จำนวน ${item.quantity} รายการ</p>
+                    <p>${formatPrice(food.price)} / จาน</p>
+
+                    ${item.note ? `<p>หมายเหตุ: ${item.note}</p>` : ""}
+
+                    <div class="order-product-actions">
+                        <button class="edit-product-button" data-edit="${food.id}">
+                            แก้ไข
+                        </button>
+
+                        <div class="quantity-control">
+                            <button data-quantity="${food.id}" data-amount="-1">-</button>
+                            <span>${item.quantity}</span>
+                            <button data-quantity="${food.id}" data-amount="1">+</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="order-product-price">
@@ -123,61 +88,196 @@ function renderOrder() {
         `;
     }).join("");
 
-    priceDetails.innerHTML = cart.map(item => {
-        const food = getFood(item.id);
-        const itemTotal = food.price * item.quantity;
+    document.getElementById("orderItemCount").textContent =
+        getItemCount() + " รายการ";
 
-        return `
-            <div class="price-detail">
-                <span>${food.name} x ${item.quantity}</span>
-                <strong>${formatPrice(itemTotal)}</strong>
-            </div>
-        `;
-    }).join("");
-
-    document.getElementById("orderSubtotal").textContent =
-        formatPrice(subtotal);
-
-    document.getElementById("orderShipping").textContent =
-        formatPrice(shipping);
-
-    document.getElementById("orderTotal").textContent =
-        formatPrice(total);
+    renderPrice();
+    renderPopularFoods();
+    renderAddress();
+    renderPayment();
+    renderCartCount();
 }
 
-document.getElementById("showCustomerForm").addEventListener("click", () => {
-    if (cart.length === 0) return;
+function renderPrice() {
+    const subtotal = getSubtotal();
+    const shipping = cart.length > 0 ? SHIPPING_FEE : 0;
+    const discount = 0;
+    const total = subtotal + shipping - discount;
 
-    const formBox = document.getElementById("customerFormBox");
+    document.getElementById("orderSubtotal").textContent = formatPrice(subtotal);
+    document.getElementById("orderShipping").textContent = formatPrice(shipping);
+    document.getElementById("orderDiscount").textContent = formatPrice(discount);
+    document.getElementById("orderTotal").textContent = formatPrice(total);
+}
 
-    formBox.classList.add("show");
+function renderPopularFoods() {
+    const popularGrid = document.getElementById("popularOrderGrid");
 
-    formBox.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    const popularFoods = foods.filter(food => food.popular);
+
+    popularGrid.innerHTML = popularFoods.map(food => `
+        <div class="popular-order-item">
+            <div class="food-emoji">${food.emoji}</div>
+            <h4>${food.name}</h4>
+            <p>${formatPrice(food.price)}</p>
+            <button data-add="${food.id}">+ เพิ่ม</button>
+        </div>
+    `).join("");
+}
+
+function renderAddress() {
+    const display = document.getElementById("addressDisplay");
+
+    if (address.name && address.phone && address.address) {
+        display.innerHTML = `
+            <strong>${address.name}</strong>
+            <p>${address.phone}</p>
+            <p>${address.address}</p>
+        `;
+    } else {
+        display.innerHTML = "<p>กรุณาเพิ่มที่อยู่จัดส่ง</p>";
+    }
+
+    document.getElementById("customerName").value = address.name || "";
+    document.getElementById("customerPhone").value = address.phone || "";
+    document.getElementById("customerAddress").value = address.address || "";
+}
+
+function renderPayment() {
+    document.getElementById("selectedPayment").textContent =
+        selectedPayment || "ยังไม่ได้เลือก";
+}
+
+function renderCartCount() {
+    const count = document.getElementById("cartCount");
+    if (count) count.textContent = getItemCount();
+}
+
+function changeQuantity(id, amount) {
+    const item = cart.find(product => product.id === Number(id));
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        if (confirm("ต้องการนำเมนูนี้ออกจากตะกร้าหรือไม่?")) {
+            cart = cart.filter(product => product.id !== Number(id));
+        } else {
+            item.quantity = 1;
+        }
+    }
+
+    saveCart();
+    renderOrder();
+}
+
+function addToCart(id) {
+    const food = getFood(id);
+    if (!food) return;
+
+    const item = cart.find(product => product.id === food.id);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({
+            id: food.id,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    renderOrder();
+}
+
+function editProduct(id) {
+    const item = cart.find(product => product.id === Number(id));
+    if (!item) return;
+
+    const note = prompt(
+        "กรอกหมายเหตุสำหรับเมนูนี้ เช่น ไม่ใส่ผัก หรือไม่เผ็ด",
+        item.note || ""
+    );
+
+    if (note === null) return;
+
+    item.note = note.trim();
+    saveCart();
+    renderOrder();
+}
+
+document.addEventListener("click", event => {
+    const quantityButton = event.target.closest("[data-quantity]");
+
+    if (quantityButton) {
+        changeQuantity(
+            quantityButton.dataset.quantity,
+            Number(quantityButton.dataset.amount)
+        );
+    }
+
+    const addButton = event.target.closest("[data-add]");
+
+    if (addButton) {
+        addToCart(addButton.dataset.add);
+    }
+
+    const editButton = event.target.closest("[data-edit]");
+
+    if (editButton) {
+        editProduct(editButton.dataset.edit);
+    }
 });
 
-document.getElementById("customerForm").addEventListener("submit", event => {
-    event.preventDefault();
+document.getElementById("editAddress").addEventListener("click", () => {
+    document.getElementById("addressForm").classList.toggle("show");
+});
 
-    if (cart.length === 0) {
-        alert("ไม่พบสินค้าในคำสั่งซื้อ");
-        return;
-    }
-
-    const customerName = document.getElementById("customerName").value.trim();
-    const customerPhone = document.getElementById("customerPhone").value.trim();
+document.getElementById("saveAddress").addEventListener("click", () => {
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
     const customerAddress = document.getElementById("customerAddress").value.trim();
-    const paymentMethod = document.getElementById("paymentMethod").value;
 
-    if (!customerName || !customerPhone || !customerAddress || !paymentMethod) {
-        alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+    if (!name || !phone || !customerAddress) {
+        alert("กรุณากรอกข้อมูลที่อยู่ให้ครบถ้วน");
         return;
     }
 
-    if (!/^[0-9]{9,10}$/.test(customerPhone)) {
+    if (!/^[0-9]{9,10}$/.test(phone)) {
         alert("กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก");
+        return;
+    }
+
+    address = {
+        name,
+        phone,
+        address: customerAddress
+    };
+
+    localStorage.setItem("tamSangAddress", JSON.stringify(address));
+
+    document.getElementById("addressForm").classList.remove("show");
+
+    renderAddress();
+    alert("บันทึกที่อยู่เรียบร้อยแล้ว");
+});
+
+document.getElementById("confirmOrder").addEventListener("click", () => {
+    if (cart.length === 0) {
+        alert("ไม่มีสินค้าในตะกร้า");
+        return;
+    }
+
+    if (!address.name || !address.phone || !address.address) {
+        alert("กรุณาเพิ่มที่อยู่จัดส่งก่อน");
+        document.getElementById("addressForm").classList.add("show");
+        return;
+    }
+
+    if (!selectedPayment) {
+        alert("กรุณาเลือกวิธีชำระเงินก่อน");
+        window.location.href = "payment.html";
         return;
     }
 
@@ -188,43 +288,33 @@ document.getElementById("customerForm").addEventListener("submit", event => {
     const order = {
         orderId: "TS" + Date.now(),
         date: new Date().toLocaleString("th-TH"),
-
-        customer: {
-            name: customerName,
-            phone: customerPhone,
-            address: customerAddress
-        },
-
-        paymentMethod: paymentMethod,
-
+        customer: address,
+        paymentMethod: selectedPayment,
         items: cart.map(item => {
             const food = getFood(item.id);
 
             return {
-                id: food.id,
-                name: food.name,
-                price: food.price,
+                ...food,
                 quantity: item.quantity,
-                emoji: food.emoji
+                note: item.note || ""
             };
         }),
-
-        subtotal: subtotal,
-        shipping: shipping,
-        total: total
+        subtotal,
+        shipping,
+        total
     };
 
     localStorage.setItem("tamSangLastOrder", JSON.stringify(order));
 
     cart = [];
+    saveCart();
 
-    localStorage.setItem("tamSangCart", JSON.stringify(cart));
+    localStorage.removeItem("tamSangPayment");
 
     alert(
         "สั่งซื้อสำเร็จ!\n" +
         "หมายเลขคำสั่งซื้อ: " + order.orderId + "\n" +
-        "ยอดชำระทั้งหมด: " + formatPrice(total) + "\n\n" +
-        "ขอบคุณที่ใช้บริการร้านตามสั่งจานเด็ด"
+        "ยอดชำระทั้งหมด: " + formatPrice(total)
     );
 
     window.location.href = "index.html";
