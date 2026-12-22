@@ -1,26 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>เลือกวิธีชำระเงิน | TAM SANG JARN DED</title>
-
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="payment.css">
-
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <header>
     <div class="container navbar">
-        <a href="index.html" class="logo">
-            TAM SANG <span>JARN DED.</span>
-        </a>
-
+        <a href="index.html" class="logo">TAM SANG <span>JARN DED.</span></a>
         <button class="menu-toggle" id="mobileMenu">☰</button>
-
         <nav id="mainNav">
             <a href="index.html#home">หน้าแรก</a>
             <a href="index.html#popular">เมนูยอดนิยม</a>
@@ -28,25 +21,19 @@
             <a href="index.html#about">เกี่ยวกับเรา</a>
             <a href="index.html#reviews">รีวิว</a>
         </nav>
-
         <div class="nav-actions">
             <select id="languageSelect">
                 <option value="th">TH</option>
                 <option value="en">EN</option>
             </select>
-
             <button class="cart-button" id="accountBtn">เข้าสู่ระบบ</button>
-
-            <a href="order.html" class="cart-button">
-                ตะกร้า <span id="cartCount">0</span>
-            </a>
+            <a href="order.html" class="cart-button">ตะกร้า <span id="cartCount">0</span></a>
         </div>
     </div>
 </header>
 
 <main class="payment-page">
     <div class="container">
-
         <div class="payment-header">
             <a href="order.html">← กลับหน้าสรุปคำสั่งซื้อ</a>
             <h2>เลือกวิธีชำระเงิน</h2>
@@ -54,65 +41,44 @@
         </div>
 
         <div class="payment-options">
-
             <label class="payment-card">
                 <input type="radio" name="paymentMethod" value="เงินสดปลายทาง">
                 <div class="payment-card-content">
                     <div class="payment-icon">💵</div>
-                    <div>
-                        <h3>เงินสดปลายทาง</h3>
-                        <p>ชำระเงินเมื่อได้รับอาหาร</p>
-                    </div>
+                    <div><h3>เงินสดปลายทาง</h3><p>ชำระเงินเมื่อได้รับอาหาร</p></div>
                     <span class="payment-check">✓</span>
                 </div>
             </label>
-
             <label class="payment-card">
                 <input type="radio" name="paymentMethod" value="โอนเงินผ่านธนาคาร">
                 <div class="payment-card-content">
                     <div class="payment-icon">🏦</div>
-                    <div>
-                        <h3>โอนเงินผ่านธนาคาร</h3>
-                        <p>ชำระเงินผ่านบัญชีธนาคาร</p>
-                    </div>
+                    <div><h3>โอนเงินผ่านธนาคาร</h3><p>ชำระเงินผ่านบัญชีธนาคาร</p></div>
                     <span class="payment-check">✓</span>
                 </div>
             </label>
-
             <label class="payment-card">
                 <input type="radio" name="paymentMethod" value="PromptPay">
                 <div class="payment-card-content">
                     <div class="payment-icon">📱</div>
-                    <div>
-                        <h3>PromptPay</h3>
-                        <p>ชำระเงินผ่าน QR Code</p>
-                    </div>
+                    <div><h3>PromptPay</h3><p>ชำระเงินผ่าน QR Code</p></div>
                     <span class="payment-check">✓</span>
                 </div>
             </label>
-
         </div>
 
         <div class="payment-actions">
-            <button type="button" class="back-payment-button" id="backPayment">
-                ย้อนกลับ
-            </button>
-
-            <button type="button" class="main-button" id="savePayment">
-                ยืนยันวิธีชำระเงิน
-            </button>
+            <button type="button" class="back-payment-button" id="backPayment">ย้อนกลับ</button>
+            <button type="button" class="main-button" id="savePayment">ยืนยันวิธีชำระเงิน</button>
         </div>
-
     </div>
 </main>
 
 <footer>
-    <div class="copyright">
-        © 2026 TAM SANG JARN DED. All Rights Reserved.
-    </div>
+    <div class="copyright">© 2026 TAM SANG JARN DED. All Rights Reserved.</div>
 </footer>
 
+<script src="config.js"></script>
 <script src="payment.js"></script>
-
 </body>
 </html>
