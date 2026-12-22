@@ -15,13 +15,14 @@ const PORT = process.env.PORT || 3000;
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
     .split(",")
-    .map(origin => origin.trim())
+    .map(origin => origin.trim().replace(/\/$/, "").toLowerCase())
     .filter(Boolean);
 
 app.use(
     cors({
         origin(origin, callback) {
-            if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+            const normalized = (origin || "").replace(/\/$/, "").toLowerCase();
+            if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(normalized)) {
                 return callback(null, true);
             }
             return callback(new Error("Not allowed by CORS"));
@@ -39,16 +40,32 @@ const DEFAULT_CATEGORIES = [
 ];
 
 const DEFAULT_FOODS = [
-    { id: 1, name: "ข้าวกะเพราหมูสับ", nameEn: "Minced Pork Basil Rice", price: 55, category: "อาหารจานเดียว", emoji: "🍛", image: "", popular: true },
-    { id: 2, name: "ข้าวไข่เจียวหมูสับ", nameEn: "Minced Pork Omelette Rice", price: 45, category: "อาหารจานเดียว", emoji: "🍳", image: "", popular: true },
-    { id: 3, name: "ข้าวผัดกุ้ง", nameEn: "Shrimp Fried Rice", price: 65, category: "อาหารจานเดียว", emoji: "🍤", image: "", popular: true },
-    { id: 4, name: "ผัดซีอิ๊วหมู", nameEn: "Pork Pad See Ew", price: 55, category: "เมนูเส้น", emoji: "🍜", image: "", popular: false },
-    { id: 5, name: "ราดหน้าหมู", nameEn: "Pork Rad Na", price: 55, category: "เมนูเส้น", emoji: "🥘", image: "", popular: false },
-    { id: 6, name: "ต้มยำกุ้ง", nameEn: "Tom Yum Shrimp", price: 85, category: "กับข้าว", emoji: "🍲", image: "", popular: true },
-    { id: 7, name: "ผัดผักรวม", nameEn: "Stir-fried Mixed Vegetables", price: 50, category: "กับข้าว", emoji: "🥦", image: "", popular: false },
-    { id: 8, name: "ไอศกรีมวานิลลา", nameEn: "Vanilla Ice Cream", price: 35, category: "ของหวาน", emoji: "🍨", image: "", popular: false },
-    { id: 9, name: "ชาไทย", nameEn: "Thai Milk Tea", price: 30, category: "เครื่องดื่ม", emoji: "🧋", image: "", popular: true }
+    { id: 1, name: "ข้าวกะเพราหมูสับ", nameEn: "Minced Pork Basil Rice", price: 55, category: "อาหารจานเดียว", emoji: "🍛", image: "", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มหมูสับ", price: 15 }, { label: "ไข่ดาว", price: 10 }] },
+    { id: 2, name: "ข้าวไข่เจียวหมูสับ", nameEn: "Minced Pork Omelette Rice", price: 45, category: "อาหารจานเดียว", emoji: "🍳", image: "", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มหมูสับ", price: 15 }, { label: "เพิ่มไข่", price: 10 }] },
+    { id: 3, name: "ข้าวผัดกุ้ง", nameEn: "Shrimp Fried Rice", price: 65, category: "อาหารจานเดียว", emoji: "🍤", image: "", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มกุ้ง", price: 20 }, { label: "ไข่ดาว", price: 10 }] },
+    { id: 4, name: "ผัดซีอิ๊วหมู", nameEn: "Pork Pad See Ew", price: 55, category: "เมนูเส้น", emoji: "🍜", image: "", popular: false, options: [{ label: "เพิ่มเส้น", price: 10 }, { label: "เพิ่มหมู", price: 15 }, { label: "เพิ่มผัก", price: 5 }] },
+    { id: 5, name: "ราดหน้าหมู", nameEn: "Pork Rad Na", price: 55, category: "เมนูเส้น", emoji: "🥘", image: "", popular: false, options: [{ label: "เพิ่มเส้น", price: 10 }, { label: "เพิ่มหมู", price: 15 }, { label: "เพิ่มผัก", price: 5 }] },
+    { id: 6, name: "ต้มยำกุ้ง", nameEn: "Tom Yum Shrimp", price: 85, category: "กับข้าว", emoji: "🍲", image: "", popular: true, options: [{ label: "เพิ่มกุ้ง", price: 25 }, { label: "เพิ่มเห็ด", price: 15 }] },
+    { id: 7, name: "ผัดผักรวม", nameEn: "Stir-fried Mixed Vegetables", price: 50, category: "กับข้าว", emoji: "🥦", image: "", popular: false, options: [{ label: "เพิ่มผัก", price: 10 }, { label: "เพิ่มหมู", price: 15 }] },
+    { id: 8, name: "ไอศกรีมวานิลลา", nameEn: "Vanilla Ice Cream", price: 35, category: "ของหวาน", emoji: "🍨", image: "", popular: false, options: [{ label: "เพิ่มท็อปปิ้ง", price: 10 }] },
+    { id: 9, name: "ชาไทย", nameEn: "Thai Milk Tea", price: 30, category: "เครื่องดื่ม", emoji: "🧋", image: "", popular: true, options: [{ label: "เพิ่มไข่มุก", price: 10 }, { label: "หวานน้อย", price: 0 }] }
 ];
+
+function normalizeOptions(rawOptions) {
+    if (!Array.isArray(rawOptions)) return [];
+    return rawOptions
+        .map(opt => ({
+            label: String(opt?.label || "").trim(),
+            price: Math.max(0, Number(opt?.price || 0))
+        }))
+        .filter(opt => opt.label);
+}
+
+function findFoodFilter(idParam) {
+    return mongoose.Types.ObjectId.isValid(idParam)
+        ? { _id: idParam }
+        : { id: Number(idParam) };
+}
 
 async function seedDefaults() {
     if ((await Category.countDocuments()) === 0) {
@@ -142,11 +159,12 @@ app.post("/api/categories", requireAuth, requireAdmin, async (req, res) => {
 });
 
 app.delete("/api/categories/:id", requireAuth, requireAdmin, async (req, res) => {
-    await Category.findByIdAndDelete(req.params.id);
+    const deleted = await Category.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ message: "ไม่พบหมวดหมู่" });
     res.json({ ok: true });
 });
 
-// Foods CRUD + Image (Data URL)
+// Foods CRUD + Image + Options (MongoDB)
 app.get("/api/foods", async (req, res) => {
     try {
         const foods = await Food.find().sort({ id: 1 });
@@ -168,7 +186,8 @@ app.post("/api/foods", requireAuth, requireAdmin, async (req, res) => {
             category: String(req.body.category || "อาหารจานเดียว").trim(),
             emoji: String(req.body.emoji || "🍽️").trim(),
             image: String(req.body.image || ""),
-            popular: Boolean(req.body.popular)
+            popular: Boolean(req.body.popular),
+            options: normalizeOptions(req.body.options)
         });
         res.status(201).json(created);
     } catch (err) {
@@ -177,33 +196,26 @@ app.post("/api/foods", requireAuth, requireAdmin, async (req, res) => {
 });
 
 app.put("/api/foods/:id", requireAuth, requireAdmin, async (req, res) => {
-    const filter = mongoose.Types.ObjectId.isValid(req.params.id)
-        ? { _id: req.params.id }
-        : { id: Number(req.params.id) };
-    const updated = await Food.findOneAndUpdate(
-        filter,
-        {
-            $set: {
-                name: String(req.body.name || "").trim(),
-                nameEn: String(req.body.nameEn || req.body.name || "").trim(),
-                price: Number(req.body.price || 0),
-                category: String(req.body.category || "อาหารจานเดียว").trim(),
-                emoji: String(req.body.emoji || "🍽️").trim(),
-                ...(req.body.image !== undefined ? { image: String(req.body.image) } : {}),
-                popular: Boolean(req.body.popular)
-            }
-        },
-        { new: true }
-    );
+    const filter = findFoodFilter(req.params.id);
+    const updateFields = {
+        name: String(req.body.name || "").trim(),
+        nameEn: String(req.body.nameEn || req.body.name || "").trim(),
+        price: Number(req.body.price || 0),
+        category: String(req.body.category || "อาหารจานเดียว").trim(),
+        emoji: String(req.body.emoji || "🍽️").trim(),
+        popular: Boolean(req.body.popular),
+        options: normalizeOptions(req.body.options)
+    };
+    if (req.body.image !== undefined) updateFields.image = String(req.body.image);
+
+    const updated = await Food.findOneAndUpdate(filter, { $set: updateFields }, { new: true });
     if (!updated) return res.status(404).json({ message: "ไม่พบสินค้า" });
     res.json(updated);
 });
 
 app.delete("/api/foods/:id", requireAuth, requireAdmin, async (req, res) => {
-    const filter = mongoose.Types.ObjectId.isValid(req.params.id)
-        ? { _id: req.params.id }
-        : { id: Number(req.params.id) };
-    await Food.findOneAndDelete(filter);
+    const deleted = await Food.findOneAndDelete(findFoodFilter(req.params.id));
+    if (!deleted) return res.status(404).json({ message: "ไม่พบสินค้า" });
     res.json({ ok: true });
 });
 
