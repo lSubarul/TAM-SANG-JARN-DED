@@ -151,3 +151,15 @@
         width: 100%;
     }
 }
+
+
+/* Refreshed payment selection */
+.payment-page { background: #fbf7f1; padding: 54px 0 80px; }
+.payment-header { max-width: 720px; }
+.payment-header h2 { font-size: clamp(26px,3vw,36px); letter-spacing: -.025em; }
+.payment-options { max-width: 960px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.payment-card-content { min-height: 130px; border-color: #eee3d8; border-radius: 17px; background: #fff; box-shadow: 0 8px 24px rgba(68,47,31,.04); }
+.payment-card input:checked + .payment-card-content { border: 2px solid var(--primary); background: #fff8f1; }
+.payment-icon { border-radius: 14px; background: #fbf0e4; }
+.payment-actions { max-width: 960px; }
+@media (max-width: 760px) { .payment-options { grid-template-columns: 1fr; } .payment-card-content { min-height: 100px; } }

@@ -392,3 +392,25 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+
+/* Refreshed checkout layout */
+.order-page { background: #fbf7f1; padding: 38px 0 70px; }
+.order-layout { grid-template-columns: minmax(0,1fr) 350px; gap: 22px; }
+.order-items-box, .popular-order-box, .delivery-box, .order-summary { border: 1px solid #eee3d8; border-radius: 18px; box-shadow: 0 9px 28px rgba(68,47,31,.045); padding: 20px; }
+.order-top h2, .delivery-box h3, .order-summary h3 { letter-spacing: -.02em; }
+.order-product { gap: 17px; padding: 17px 0; }
+.order-product-image { width: 112px; height: 100px; min-width: 112px; border-radius: 13px; background: #f8ead9; }
+.order-product-image img { object-fit: cover; }
+.order-product-info h3 { font-size: 16px; }
+.order-product-price { color: var(--primary-dark); }
+.quantity-control { border-color: #eadfd5; border-radius: 10px; }
+.quantity-control button { width: 34px; height: 32px; }
+.quantity-control button:hover { background: #fff4e9; }
+.popular-order-item { border-color: #eee3d8; border-radius: 13px; }
+.popular-order-item button { border-color: var(--primary); border-radius: 9px; }
+.popular-order-item button:hover { background: var(--primary); }
+.order-right { gap: 14px; }
+.order-summary { position: sticky; top: 96px; }
+@media (max-width: 900px) { .order-layout { grid-template-columns: 1fr; } .order-summary { position: static; } }
+@media (max-width: 560px) { .order-product { align-items: flex-start; gap: 10px; flex-wrap: wrap; } .order-product-image { width: 76px; height: 76px; min-width: 76px; } .order-product-price { margin-left: 86px; } #popularOrderGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }

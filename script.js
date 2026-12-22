@@ -66,14 +66,38 @@ const translations = {
 const API_BASE = (window.APP_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
 const SHIPPING_FEE = 20;
 
+function readStoredJSON(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch (error) {
+        console.warn(`Ignoring invalid local data: ${key}`, error);
+        localStorage.removeItem(key);
+        return fallback;
+    }
+}
+
+function normalizeCart(items) {
+    if (!Array.isArray(items)) return [];
+    return items.map(item => ({
+        id: Number(item?.id),
+        quantity: Math.min(99, Math.max(1, Math.floor(Number(item?.quantity) || 1))),
+        selectedOptions: Array.isArray(item?.selectedOptions) ? item.selectedOptions
+            .filter(option => option && typeof option.label === "string")
+            .map(option => ({ label: option.label.slice(0, 80), price: Math.max(0, Number(option.price) || 0) })) : [],
+        note: String(item?.note || "").slice(0, 300)
+    })).filter(item => Number.isSafeInteger(item.id) && item.id > 0);
+}
+
 let categories = [...FALLBACK_CATEGORIES];
 let foods = [...FALLBACK_FOODS];
-let cart = JSON.parse(localStorage.getItem("tamSangCart")) || [];
-let reviews = JSON.parse(localStorage.getItem("tamSangReviews")) || [];
+let cart = normalizeCart(readStoredJSON("tamSangCart", []));
+let reviews = readStoredJSON("tamSangReviews", []);
+if (!Array.isArray(reviews)) reviews = [];
 let currentLanguage = localStorage.getItem("tamSangLanguage") || "th";
 let selectedCategory = "ทั้งหมด";
 let authToken = localStorage.getItem("tamSangToken") || "";
-let currentUser = JSON.parse(localStorage.getItem("tamSangUser") || "null");
+let currentUser = readStoredJSON("tamSangUser", null);
 let pendingFoodImage = "";
 let authMode = "login";
 let activeOptionFood = null;
@@ -81,7 +105,7 @@ let activeOptionQty = 1;
 let editingCartIndex = null;
 
 const t = key => translations[currentLanguage][key] || key;
-const saveCart = () => localStorage.setItem("tamSangCart", JSON.stringify(cart));
+const saveCart = () => localStorage.setItem("tamSangCart", JSON.stringify(normalizeCart(cart)));
 const saveReviews = () => localStorage.setItem("tamSangReviews", JSON.stringify(reviews));
 const formatPrice = price => `${price} ${t("currency")}`;
 const getFoodName = food => (currentLanguage === "en" && food.nameEn ? food.nameEn : food.name);
@@ -109,7 +133,11 @@ function parseOptionsText(text) {
 }
 
 function getItemUnitPrice(food, item) {
-    const extra = (item.selectedOptions || []).reduce((sum, opt) => sum + Number(opt.price || 0), 0);
+    const available = Array.isArray(food.options) ? food.options : [];
+    const extra = (item.selectedOptions || []).reduce((sum, selected) => {
+        const trustedOption = available.find(option => option.label === selected.label);
+        return sum + (trustedOption ? Number(trustedOption.price) || 0 : 0);
+    }, 0);
     return Number(food.price || 0) + extra;
 }
 
@@ -159,8 +187,8 @@ function fileToCompressedDataURL(file, maxSize = 600) {
 }
 
 function renderFoodMedia(food) {
-    if (food.image) {
-        return `<div class="food-image"><img src="${escapeHTML(food.image)}" alt="${escapeHTML(getFoodName(food))}" style="width:100%;height:100%;object-fit:cover;"></div>`;
+    if (food.image && /^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(food.image)) {
+        return `<div class="food-image"><img loading="lazy" src="${escapeHTML(food.image)}" alt="${escapeHTML(getFoodName(food))}" style="width:100%;height:100%;object-fit:cover;"></div>`;
     }
     return `<div class="food-image">${escapeHTML(food.emoji || "🍽️")}</div>`;
 }
@@ -352,6 +380,7 @@ function fillAdminFoodForm(food) {
 }
 
 function changeLanguage(language) {
+    if (!translations[language]) language = "th";
     currentLanguage = language;
     localStorage.setItem("tamSangLanguage", language);
     document.documentElement.lang = language;
@@ -667,6 +696,6 @@ document.addEventListener("keydown", e => {
     }
 });
 
-document.getElementById("languageSelect").value = currentLanguage;
+document.getElementById("languageSelect").value = translations[currentLanguage] ? currentLanguage : "th";
 changeLanguage(currentLanguage);
 fetchRemoteData();

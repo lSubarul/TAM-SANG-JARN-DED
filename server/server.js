@@ -208,7 +208,10 @@ app.put("/api/foods/:id", requireAuth, requireAdmin, async (req, res) => {
     };
     if (req.body.image !== undefined) updateFields.image = String(req.body.image);
 
-    const updated = await Food.findOneAndUpdate(filter, { $set: updateFields }, { new: true });
+    if (!updateFields.name || updateFields.name.length > 120 || !Number.isFinite(updateFields.price) || updateFields.price < 0 || updateFields.price > 100000 || !updateFields.category) {
+        return res.status(400).json({ message: "ข้อมูลสินค้าไม่ถูกต้อง" });
+    }
+    const updated = await Food.findOneAndUpdate(filter, { $set: updateFields }, { new: true, runValidators: true });
     if (!updated) return res.status(404).json({ message: "ไม่พบสินค้า" });
     res.json(updated);
 });
@@ -230,30 +233,92 @@ app.get("/api/reviews", async (req, res) => {
 });
 
 app.post("/api/reviews", async (req, res) => {
-    const { name, rating, message } = req.body;
-    if (!name || !message || Number(rating) < 1 || Number(rating) > 5) {
-        return res.status(400).json({ message: "ข้อมูลรีวิวไม่ครบถ้วน" });
+    try {
+        const name = String(req.body?.name || "").trim();
+        const message = String(req.body?.message || "").trim();
+        const rating = Number(req.body?.rating);
+        if (!name || name.length > 80 || !message || message.length > 1000 || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+            return res.status(400).json({ message: "ข้อมูลรีวิวไม่ถูกต้องหรือไม่ครบถ้วน" });
+        }
+        const created = await Review.create({ name, rating, message });
+        res.status(201).json(created);
+    } catch (err) {
+        res.status(500).json({ message: "ส่งรีวิวไม่สำเร็จ" });
     }
-    const created = await Review.create({ name: String(name).trim(), rating: Number(rating), message: String(message).trim() });
-    res.status(201).json(created);
 });
 
 // Orders
 app.post("/api/orders", async (req, res) => {
-    const { orderId, customer, paymentMethod, items, subtotal, shipping, total } = req.body;
-    if (!customer?.name || !customer?.phone || !customer?.address || !paymentMethod || !Array.isArray(items) || !items.length) {
-        return res.status(400).json({ message: "ข้อมูลคำสั่งซื้อไม่ครบถ้วน" });
+    try {
+        const { customer, paymentMethod, items } = req.body || {};
+        const name = String(customer?.name || "").trim();
+        const phone = String(customer?.phone || "").trim();
+        const address = String(customer?.address || "").trim();
+        const allowedPayments = ["เงินสดปลายทาง", "โอนเงินผ่านธนาคาร", "PromptPay"];
+
+        if (!name || name.length > 100 || !/^(0[0-9]{8,9})$/.test(phone) || !address || address.length > 500 ||
+            !allowedPayments.includes(paymentMethod) || !Array.isArray(items) || items.length < 1 || items.length > 50) {
+            return res.status(400).json({ message: "ข้อมูลคำสั่งซื้อไม่ถูกต้องหรือไม่ครบถ้วน" });
+        }
+
+        const ids = [...new Set(items.map(item => Number(item?.id)))];
+        if (ids.some(id => !Number.isSafeInteger(id) || id <= 0)) {
+            return res.status(400).json({ message: "พบรายการอาหารที่ไม่ถูกต้อง" });
+        }
+        const foods = await Food.find({ id: { $in: ids } });
+        const foodMap = new Map(foods.map(food => [food.id, food]));
+        if (foodMap.size !== ids.length) return res.status(400).json({ message: "มีเมนูบางรายการที่ไม่มีอยู่แล้ว" });
+
+        let subtotal = 0;
+        const verifiedItems = [];
+        for (const item of items) {
+            const food = foodMap.get(Number(item.id));
+            const quantity = Number(item.quantity);
+            if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+                return res.status(400).json({ message: "จำนวนสินค้าไม่ถูกต้อง" });
+            }
+            const requestedOptions = Array.isArray(item.selectedOptions) ? item.selectedOptions : [];
+            if (requestedOptions.length > 20) return res.status(400).json({ message: "มีตัวเลือกอาหารมากเกินไป" });
+            let optionsTotal = 0;
+            const verifiedOptions = [];
+            const seenOptions = new Set();
+            for (const requested of requestedOptions) {
+                const requestedLabel = String(requested?.label || "");
+                if (seenOptions.has(requestedLabel)) return res.status(400).json({ message: "ไม่สามารถเลือกตัวเลือกเดิมซ้ำได้" });
+                seenOptions.add(requestedLabel);
+                const option = food.options.find(candidate => candidate.label === requestedLabel);
+                if (!option) return res.status(400).json({ message: `ตัวเลือกของเมนู ${food.name} ไม่ถูกต้อง` });
+                optionsTotal += option.price;
+                verifiedOptions.push({ label: option.label, price: option.price });
+            }
+            const unitPrice = food.price + optionsTotal;
+            subtotal += unitPrice * quantity;
+            verifiedItems.push({
+                id: food.id,
+                name: food.name,
+                price: unitPrice,
+                quantity,
+                selectedOptions: verifiedOptions,
+                note: String(item.note || "").slice(0, 300)
+            });
+        }
+
+        const shipping = 20;
+        const total = subtotal + shipping;
+        const created = await Order.create({
+            orderId: `TS${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
+            customer: { name, phone, address },
+            paymentMethod,
+            items: verifiedItems,
+            subtotal,
+            shipping,
+            total
+        });
+        res.status(201).json({ orderId: created.orderId, subtotal, shipping, total, order: created });
+    } catch (err) {
+        console.error("Create order failed:", err.message);
+        res.status(500).json({ message: "ไม่สามารถบันทึกคำสั่งซื้อได้ในขณะนี้" });
     }
-    const created = await Order.create({
-        orderId: orderId || `TS${Date.now()}`,
-        customer,
-        paymentMethod,
-        items,
-        subtotal,
-        shipping,
-        total
-    });
-    res.status(201).json(created);
 });
 
 app.get("/api/orders", requireAuth, requireAdmin, async (req, res) => {

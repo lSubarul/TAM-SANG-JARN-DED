@@ -1,6 +1,15 @@
+function readStoredJSON(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch (error) { localStorage.removeItem(key); return fallback; }
+}
 const savedPayment = localStorage.getItem("tamSangPayment");
+const cartItems = readStoredJSON("tamSangCart", []);
+if (!Array.isArray(cartItems) || cartItems.length === 0) {
+    alert("ตะกร้าของคุณยังว่าง กรุณาเลือกอาหารก่อน");
+    window.location.replace("index.html#menu");
+}
 if (savedPayment) {
-    const selectedOption = document.querySelector(`input[name="paymentMethod"][value="${savedPayment}"]`);
+    const selectedOption = [...document.querySelectorAll('input[name="paymentMethod"]')].find(input => input.value === savedPayment);
     if (selectedOption) selectedOption.checked = true;
 }
 
@@ -13,12 +22,10 @@ document.getElementById("savePayment").addEventListener("click", () => {
 });
 
 document.getElementById("backPayment").addEventListener("click", () => { window.location.href = "order.html"; });
-document.getElementById("mobileMenu").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("show"));
-document.getElementById("accountBtn").addEventListener("click", () => alert("ระบบเข้าสู่ระบบกำลังพัฒนา"));
 
 const langSelect = document.getElementById("languageSelect");
 langSelect.value = localStorage.getItem("tamSangLanguage") || "th";
 langSelect.addEventListener("change", e => localStorage.setItem("tamSangLanguage", e.target.value));
 
-const cart = JSON.parse(localStorage.getItem("tamSangCart")) || [];
+const cart = cartItems;
 document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);

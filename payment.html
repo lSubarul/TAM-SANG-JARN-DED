@@ -87,7 +87,9 @@
 <script src="config.js"></script>
 <script src="payment.js"></script>
 <script>
-    const savedUser = JSON.parse(localStorage.getItem("tamSangUser") || "null");
+    let savedUser = null;
+    try { savedUser = JSON.parse(localStorage.getItem("tamSangUser") || "null"); }
+    catch (error) { localStorage.removeItem("tamSangUser"); }
     const accountBtn = document.getElementById("accountBtn");
     if (savedUser) {
         accountBtn.textContent = savedUser.role === "admin" ? `Admin: ${savedUser.name}` : savedUser.name;
@@ -95,9 +97,6 @@
     accountBtn.addEventListener("click", () => {
         window.location.href = "index.html";
     });
-    const savedLanguage = localStorage.getItem("tamSangLanguage") || "th";
-    document.getElementById("languageSelect").value = savedLanguage;
-    document.getElementById("languageSelect").addEventListener("change", e => localStorage.setItem("tamSangLanguage", e.target.value));
 </script>
 </body>
 </html>
