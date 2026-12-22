@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAM SANG JARN DED | ตามสั่งจานเด็ด</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">TAM SANG <span>JARN DED.</span></a>
+
+        <button class="menu-toggle" id="mobileMenu">☰</button>
+
+        <nav id="mainNav">
+            <a href="#home" data-i18n="home">หน้าแรก</a>
+            <a href="#popular" data-i18n="popular">เมนูยอดนิยม</a>
+            <a href="#menu" data-i18n="menu">เมนูอาหาร</a>
+            <a href="#about" data-i18n="about">เกี่ยวกับเรา</a>
+            <a href="#reviews" data-i18n="reviews">รีวิว</a>
+        </nav>
+
+        <div class="nav-actions">
+            <select id="languageSelect" aria-label="Select language">
+                <option value="th">TH</option>
+                <option value="en">EN</option>
+            </select>
+            <button class="cart-button" id="accountBtn" data-i18n="login">เข้าสู่ระบบ</button>
+            <button class="cart-button" id="cartButton">
+                <span data-i18n="cart">ตะกร้า</span>
+                <span id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="small-title">WELCOME TO TAM SANG JARN DED</p>
+                <h1>
+                    <span data-i18n="heroLine1">หิวเมื่อไหร่</span><br>
+                    <span data-i18n="heroLine2">ก็แวะมา</span>
+                    <span data-i18n="shopName">ตามสั่งจานเด็ด</span>
+                </h1>
+                <p data-i18n="heroDescription">อร่อยทุกจาน สดใหม่ทุกวัน เลือกเมนูที่ชอบ แล้วให้เราทำความอร่อยถึงมือคุณ</p>
+                <a href="#menu" class="main-button" data-i18n="chooseMenu">เลือกเมนูอาหาร</a>
+            </div>
+
+            <div class="hero-image">
+                <div class="food-circle">🍳</div>
+                <div class="food-label" data-i18n="freshFood">อร่อย สดใหม่ ทุกจาน</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="popular">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">OUR FAVORITES</p>
+                    <h2 data-i18n="popularTitle">เมนูยอดนิยม</h2>
+                </div>
+                <a href="#menu" class="more-link" data-i18n="seeAll">ดูเมนูทั้งหมด →</a>
+            </div>
+            <div class="food-grid" id="popularGrid"></div>
+        </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">OUR MENU</p>
+                    <h2 data-i18n="menuTitle">เมนูอาหารทั้งหมด</h2>
+                </div>
+            </div>
+
+            <div class="menu-tools">
+                <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ค้นหาเมนูอาหาร...">
+
+                <select id="sortSelect">
+                    <option value="default" data-i18n="sortDefault">เรียงตามปกติ</option>
+                    <option value="low" data-i18n="sortLow">ราคาน้อยไปมาก</option>
+                    <option value="high" data-i18n="sortHigh">ราคามากไปน้อย</option>
+                </select>
+            </div>
+
+            <div class="category-list">
+                <button class="category-btn active" data-category="ทั้งหมด" data-i18n="all">ทั้งหมด</button>
+                <button class="category-btn" data-category="อาหารจานเดียว" data-i18n="singleDish">อาหารจานเดียว</button>
+                <button class="category-btn" data-category="เมนูเส้น" data-i18n="noodles">เมนูเส้น</button>
+                <button class="category-btn" data-category="กับข้าว" data-i18n="sideDish">กับข้าว</button>
+                <button class="category-btn" data-category="ของหวาน" data-i18n="dessert">ของหวาน</button>
+                <button class="category-btn" data-category="เครื่องดื่ม" data-i18n="drinks">เครื่องดื่ม</button>
+            </div>
+
+            <div class="food-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+<section class="section about-section" id="about">
+    <div class="container about-content">
+        <div class="about-icon">🍽️</div>
+        <div>
+            <p class="small-title">ABOUT US</p>
+            <h2 data-i18n="aboutTitle">เรื่องราวของร้านตามสั่งจานเด็ด</h2>
+            <p data-i18n="aboutDescription">เราอยากให้ทุกมื้ออาหารเป็นมื้อที่พิเศษ ด้วยวัตถุดิบสดใหม่ ปรุงอาหารอย่างใส่ใจ และมีเมนูหลากหลายให้เลือกในราคาที่เข้าถึงง่าย</p>
+
+            <div class="opening-hours">
+                <h3 data-i18n="openingHours">เวลาเปิดให้บริการ</h3>
+                <p>
+                    <span data-i18n="weekdays">วันจันทร์ - วันศุกร์</span>
+                    <strong>09:30 - 21:30</strong>
+                </p>
+                <p>
+                    <span data-i18n="weekends">วันเสาร์ - วันอาทิตย์</span>
+                    <strong>10:00 - 20:30</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="section" id="reviews">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">CUSTOMER REVIEWS</p>
+                    <h2 data-i18n="reviewTitle">เสียงจากลูกค้า</h2>
+                </div>
+
+                <div class="rating-summary">
+                    <strong id="averageRating">5.0</strong>
+                    <span>★</span>
+                    <p id="reviewCount">0 รีวิว</p>
+                </div>
+            </div>
+
+            <div class="review-layout">
+                <div class="review-form-box">
+                    <h3 data-i18n="writeReview">เขียนรีวิวของคุณ</h3>
+
+                    <form id="reviewForm">
+                        <input type="text" id="reviewName" data-i18n-placeholder="yourName" placeholder="ชื่อของคุณ" required>
+
+                        <select id="reviewRating" required>
+                            <option value="5">★★★★★ 5</option>
+                            <option value="4">★★★★ 4</option>
+                            <option value="3">★★★ 3</option>
+                            <option value="2">★★ 2</option>
+                            <option value="1">★ 1</option>
+                        </select>
+
+                        <textarea id="reviewMessage" data-i18n-placeholder="reviewPlaceholder" placeholder="เขียนความคิดเห็น..." required></textarea>
+
+                        <button type="submit" class="main-button" data-i18n="submitReview">ส่งรีวิว</button>
+                    </form>
+                </div>
+
+                <div class="review-list" id="reviewList"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div>
+            <h2>TAM SANG <span>JARN DED.</span></h2>
+            <p data-i18n="footerSlogan">อร่อยทุกจาน ถูกใจทุกมื้อ</p>
+        </div>
+        <div>
+            <p data-i18n="contactUs">ติดต่อเรา</p>
+            <p>โทร. 000-000-0000</p>
+        </div>
+    </div>
+    <div class="copyright">© 2026 TAM SANG JARN DED. All Rights Reserved.</div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h2 data-i18n="cartTitle">ตะกร้าสินค้า</h2>
+            <button id="closeCart">✕</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-footer">
+            <div class="price-row">
+                <span data-i18n="subtotal">รวมสินค้า</span>
+                <span id="cartSubtotal">0 บาท</span>
+            </div>
+            <div class="price-row">
+                <span data-i18n="shipping">ค่าจัดส่ง</span>
+                <span id="shippingPrice">20 บาท</span>
+            </div>
+            <div class="price-row total">
+                <span data-i18n="total">ยอดรวม</span>
+                <span id="cartTotal">0 บาท</span>
+            </div>
+            <button class="main-button full-button" id="checkoutBtn" data-i18n="checkout">สั่งซื้อสินค้า</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+        <button class="modal-close" id="closeCheckout">✕</button>
+        <h2 data-i18n="confirmOrder">ยืนยันคำสั่งซื้อ</h2>
+        <p>
+            <span data-i18n="paymentTotal">ยอดชำระทั้งหมด</span>
+            <strong id="checkoutTotal">0 บาท</strong>
+        </p>
+
+        <form id="checkoutForm">
+            <input type="text" id="customerName" data-i18n-placeholder="recipientName" placeholder="ชื่อผู้รับสินค้า" required>
+            <input type="tel" id="customerPhone" data-i18n-placeholder="phoneNumber" placeholder="เบอร์โทรศัพท์" required>
+            <textarea id="customerAddress" data-i18n-placeholder="deliveryAddress" placeholder="ที่อยู่จัดส่ง" required></textarea>
+            <button type="submit" class="main-button full-button" data-i18n="confirmOrderButton">ยืนยันการสั่งซื้อ</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
