@@ -226,17 +226,32 @@
 <div class="modal-overlay" id="authModal">
     <div class="modal-box">
         <button class="modal-close" id="closeAuth">✕</button>
-        <h2 id="authTitle">เข้าสู่ระบบ</h2>
-        <div class="d-flex gap-2 mb-3">
+        <div class="auth-brand-mark">🍽️</div>
+        <span class="auth-eyebrow">TAM SANG JARN DED</span>
+        <h2 id="authTitle">ยินดีต้อนรับกลับมา</h2>
+        <p class="auth-subtitle">เข้าสู่ระบบเพื่อจัดการบัญชีและติดตามคำสั่งซื้อของคุณ</p>
+        <div class="auth-tabs d-flex gap-2 mb-3">
             <button type="button" class="category-btn active" id="tabLogin">เข้าสู่ระบบ</button>
             <button type="button" class="category-btn" id="tabRegister">สมัครสมาชิก</button>
         </div>
-        <form id="authForm">
-            <input type="text" id="authUsername" placeholder="ชื่อผู้ใช้ (Username)" required>
-            <input type="text" id="authName" placeholder="ชื่อที่แสดง (ไม่บังคับ)" class="d-none">
-            <input type="password" id="authPassword" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" required>
+        <form id="authForm" novalidate>
+            <label class="auth-field"><span>ชื่อผู้ใช้</span><input type="text" id="authUsername" placeholder="เช่น alex_123" autocomplete="username" minlength="3" maxlength="24" required></label>
+            <label class="auth-field"><span>รหัสผ่าน</span><span class="auth-password-wrap"><input type="password" id="authPassword" placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="current-password" minlength="8" maxlength="128" required><button type="button" class="auth-password-toggle" data-toggle-password="authPassword" aria-label="แสดงรหัสผ่าน">แสดง</button></span></label>
+            <label id="authConfirmField" class="auth-field d-none"><span>ยืนยันรหัสผ่าน</span><span class="auth-password-wrap"><input type="password" id="authConfirmPassword" placeholder="กรอกรหัสผ่านอีกครั้ง" autocomplete="new-password" minlength="8" maxlength="128"><button type="button" class="auth-password-toggle" data-toggle-password="authConfirmPassword" aria-label="แสดงรหัสผ่าน">แสดง</button></span></label>
+            <p id="authFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
             <button type="submit" class="main-button full-button" id="authSubmit">เข้าสู่ระบบ</button>
+            <p class="auth-legal-note">บัญชีทดลองสำหรับเว็บไซต์นี้ ไม่ต้องใช้อีเมลจริง</p>
         </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="accountModal">
+    <div class="modal-box account-modal-box">
+        <button class="modal-close" id="closeAccount">✕</button>
+        <div class="account-avatar">👤</div><span class="auth-eyebrow">MY ACCOUNT</span>
+        <h2 id="accountDisplayName">บัญชีของฉัน</h2><p id="accountUsername" class="auth-subtitle"></p>
+        <div id="accountOrdersList" class="account-orders-list"><p>กำลังโหลดประวัติคำสั่งซื้อ...</p></div>
+        <button type="button" class="cart-button account-logout-button" id="accountLogout">ออกจากระบบ</button>
     </div>
 </div>
 
@@ -259,45 +274,73 @@
     </div>
 </div>
 
-<div class="modal-overlay" id="adminModal">
-    <div class="modal-box" style="width:760px;max-width:95vw;">
-        <button class="modal-close" id="closeAdmin">✕</button>
-        <h2>แผงผู้ดูแลระบบ (Admin)</h2>
-
-        <h3 class="mt-3">จัดการหมวดหมู่</h3>
-        <div class="d-flex gap-2 flex-wrap my-2">
-            <input type="text" id="newCatName" placeholder="ชื่อหมวดหมู่ เช่น ของทอด" class="flex-grow-1" style="min-width:180px;">
-            <input type="text" id="newCatEmoji" placeholder="อีโมจิ" value="🍤" style="width:80px;">
-            <button type="button" class="main-button" id="addCategoryBtn">+ เพิ่มหมวดหมู่</button>
-        </div>
-        <div id="adminCategoryList" class="d-flex gap-2 flex-wrap mb-3"></div>
-
-        <h3>เพิ่ม / แก้ไขสินค้า</h3>
-        <form id="foodAdminForm" class="row g-2">
-            <input type="hidden" id="editFoodId">
-            <div class="col-12 col-md-6"><input type="text" id="foodName" placeholder="ชื่อเมนู (TH)" required></div>
-            <div class="col-12 col-md-6"><input type="text" id="foodNameEn" placeholder="Menu Name (EN)"></div>
-            <div class="col-12 col-md-6"><input type="number" id="foodPrice" placeholder="ราคา (บาท)" min="0" required></div>
-            <div class="col-12 col-md-6"><select id="foodCategorySelect"></select></div>
-            <div class="col-12 col-md-6"><input type="text" id="foodEmoji" placeholder="อีโมจิสำรอง" value="🍽️"></div>
-            <div class="col-12 col-md-6"><input type="file" id="foodImageFile" accept="image/*"></div>
-            <div class="col-12">
-                <label class="d-flex align-items-center gap-2">
-                    <input type="checkbox" id="foodPopular"> เมนูยอดนิยม
-                </label>
+<div class="modal-overlay admin-overlay" id="adminModal">
+    <div class="modal-box admin-workspace">
+        <button class="modal-close" id="closeAdmin" aria-label="ปิดหน้าจัดการ">✕</button>
+        <header class="admin-header">
+            <div class="admin-brand-mark">🍽️</div>
+            <div class="admin-header-copy">
+                <span class="admin-eyebrow">TAM SANG JARN DED · MANAGEMENT</span>
+                <h2>จัดการร้านอาหาร</h2>
+                <p>จัดการเมนู ราคา ตัวเลือกเสริม และคำสั่งซื้อในที่เดียว</p>
             </div>
-            <div class="col-12">
-                <label class="form-label mb-1"><strong>ตัวเลือกเพิ่มเติม (บรรทัดละ 1 รายการ รูปแบบ ชื่อ:ราคา)</strong></label>
-                <textarea id="foodOptionsText" rows="3" class="form-control" placeholder="เพิ่มข้าว:10&#10;เพิ่มเนื้อ:15&#10;เพิ่มผัก:5&#10;ไข่ดาว:10"></textarea>
-            </div>
-            <div class="col-12 d-flex gap-2">
-                <button type="submit" class="main-button" id="saveFoodBtn">บันทึกสินค้า</button>
-                <button type="button" class="cart-button" id="resetFoodFormBtn">ล้างฟอร์ม</button>
-            </div>
-        </form>
+            <div class="admin-live-pill"><span></span> โหมดผู้ดูแล</div>
+        </header>
 
-        <h3 class="mt-4">รายการสินค้าทั้งหมด</h3>
-        <div id="adminFoodList" class="d-flex flex-column gap-2 mt-2"></div>
+        <section class="admin-stat-grid" aria-label="ภาพรวมร้าน">
+            <article class="admin-stat-card"><span class="admin-stat-icon">🍱</span><div><small>เมนูทั้งหมด</small><strong id="adminFoodCount">0</strong></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon">⭐</span><div><small>เมนูยอดนิยม</small><strong id="adminPopularCount">0</strong></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon">🧩</span><div><small>ตัวเลือกเสริม</small><strong id="adminOptionCount">0</strong></div></article>
+        </section>
+
+        <section class="admin-section-card admin-category-panel">
+            <div class="admin-section-title"><div><span class="admin-section-kicker">MENU STRUCTURE</span><h3>จัดการหมวดหมู่</h3><p>เพิ่มหมวดหมู่เพื่อจัดระเบียบเมนูของร้าน</p></div></div>
+            <div class="admin-category-create">
+                <input type="text" id="newCatName" placeholder="ชื่อหมวดหมู่ เช่น ของทอด" aria-label="ชื่อหมวดหมู่">
+                <input type="text" id="newCatEmoji" placeholder="🍤" value="🍤" aria-label="อีโมจิหมวดหมู่" maxlength="8">
+                <button type="button" class="main-button" id="addCategoryBtn">＋ เพิ่มหมวดหมู่</button>
+            </div>
+            <div id="adminCategoryList" class="admin-category-list"></div>
+        </section>
+
+        <section class="admin-section-card admin-editor-panel">
+            <div class="admin-section-title"><div><span class="admin-section-kicker">PRODUCT EDITOR</span><h3 id="adminEditorTitle">เพิ่มเมนูใหม่</h3><p>ใส่รายละเอียดและรูปภาพ เพื่อให้ลูกค้าจำเมนูได้ง่ายขึ้น</p></div><span class="admin-editor-badge">✦ จัดการสินค้า</span></div>
+            <form id="foodAdminForm" class="admin-product-form">
+                <input type="hidden" id="editFoodId">
+                <div class="admin-form-main">
+                    <div class="admin-image-upload">
+                        <div class="admin-image-preview" id="foodImagePreview"><span>🍽️</span><small>ตัวอย่างรูปสินค้า</small></div>
+                        <label class="admin-upload-button" for="foodImageFile">📷 เลือกรูปภาพสินค้า</label>
+                        <input type="file" id="foodImageFile" accept="image/*">
+                        <small>แนะนำรูปแนวนอนหรือสี่เหลี่ยม ขนาดไม่เกิน 8 MB</small>
+                    </div>
+                    <div class="admin-fields-grid">
+                        <label class="admin-field admin-field-wide"><span>ชื่อเมนู (ภาษาไทย) *</span><input type="text" id="foodName" placeholder="เช่น ข้าวกะเพราหมูสับ" required></label>
+                        <label class="admin-field admin-field-wide"><span>ชื่อเมนู (English)</span><input type="text" id="foodNameEn" placeholder="e.g. Minced Pork Basil Rice"></label>
+                        <label class="admin-field"><span>ราคา (บาท) *</span><input type="number" id="foodPrice" placeholder="55" min="0" required></label>
+                        <label class="admin-field"><span>หมวดหมู่</span><select id="foodCategorySelect"></select></label>
+                        <label class="admin-field"><span>อีโมจิสำรอง</span><input type="text" id="foodEmoji" placeholder="🍽️" value="🍽️"></label>
+                        <label class="admin-popular-toggle"><input type="checkbox" id="foodPopular"><span><b>⭐ เมนูยอดนิยม</b><small>แสดงเมนูนี้ในส่วนเมนูยอดนิยม</small></span></label>
+                    </div>
+                </div>
+                <div class="admin-option-section">
+                    <div class="admin-option-heading"><div><span class="admin-section-kicker">CUSTOM ADD-ONS</span><strong>ตัวเลือกเพิ่มเติมของเมนูนี้</strong><small>เช่น เพิ่มไข่มุก เพิ่มข้าว หรือเพิ่มเนื้อสัตว์ ลูกค้าจะเลือกได้ตอนสั่งอาหาร</small></div><button type="button" class="cart-button" id="addFoodOptionBtn">＋ เพิ่มตัวเลือก</button></div>
+                    <div id="foodOptionsEditor" class="food-options-editor"></div>
+                    <textarea id="foodOptionsText" class="d-none" aria-hidden="true"></textarea>
+                </div>
+                <div class="admin-form-actions"><button type="submit" class="main-button" id="saveFoodBtn">บันทึกสินค้า</button><button type="button" class="cart-button" id="resetFoodFormBtn">ล้างฟอร์ม</button></div>
+            </form>
+        </section>
+
+        <section class="admin-products-section">
+            <div class="admin-products-heading"><div><span class="admin-section-kicker">YOUR CATALOG</span><h3>รายการสินค้าทั้งหมด</h3><p>เลือกรูปสินค้าหรือปุ่มแก้ไขเพื่อปรับรายละเอียด</p></div><label class="admin-search-box"><span>⌕</span><input type="search" id="adminFoodSearch" placeholder="ค้นหาชื่อเมนู..."></label></div>
+            <div id="adminFoodList" class="admin-product-grid"></div>
+        </section>
+
+        <section class="admin-section-card admin-orders-panel">
+            <div class="admin-orders-heading"><div><span class="admin-section-kicker">ORDER MANAGEMENT</span><h3>รายการคำสั่งซื้อ</h3><p>ตรวจสอบรายการสั่งซื้อล่าสุดจากลูกค้า</p></div><button type="button" class="cart-button" id="refreshOrdersBtn">↻ โหลดคำสั่งซื้อ</button></div>
+            <div id="adminOrderList" class="admin-order-list mt-2"><p class="empty-message">กด “โหลดคำสั่งซื้อ” เพื่อดูรายการล่าสุด</p></div>
+        </section>
     </div>
 </div>
 
