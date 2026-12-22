@@ -7,21 +7,21 @@ const FALLBACK_CATEGORIES = [
 ];
 
 const FALLBACK_FOODS = [
-    { id: 1, name: "ข้าวกะเพราหมูสับ", nameEn: "Minced Pork Basil Rice", price: 55, category: "อาหารจานเดียว", emoji: "🍛", image: "", popular: true },
-    { id: 2, name: "ข้าวไข่เจียวหมูสับ", nameEn: "Minced Pork Omelette Rice", price: 45, category: "อาหารจานเดียว", emoji: "🍳", image: "", popular: true },
-    { id: 3, name: "ข้าวผัดกุ้ง", nameEn: "Shrimp Fried Rice", price: 65, category: "อาหารจานเดียว", emoji: "🍤", image: "", popular: true },
-    { id: 4, name: "ผัดซีอิ๊วหมู", nameEn: "Pork Pad See Ew", price: 55, category: "เมนูเส้น", emoji: "🍜", image: "", popular: false },
-    { id: 5, name: "ราดหน้าหมู", nameEn: "Pork Rad Na", price: 55, category: "เมนูเส้น", emoji: "🥘", image: "", popular: false },
-    { id: 6, name: "ต้มยำกุ้ง", nameEn: "Tom Yum Shrimp", price: 85, category: "กับข้าว", emoji: "🍲", image: "", popular: true },
-    { id: 7, name: "ผัดผักรวม", nameEn: "Stir-fried Mixed Vegetables", price: 50, category: "กับข้าว", emoji: "🥦", image: "", popular: false },
-    { id: 8, name: "ไอศกรีมวานิลลา", nameEn: "Vanilla Ice Cream", price: 35, category: "ของหวาน", emoji: "🍨", image: "", popular: false },
-    { id: 9, name: "ชาไทย", nameEn: "Thai Milk Tea", price: 30, category: "เครื่องดื่ม", emoji: "🧋", image: "", popular: true }
+    { id: 1, name: "ข้าวกะเพราหมูสับ", nameEn: "Minced Pork Basil Rice", price: 55, category: "อาหารจานเดียว", emoji: "🍛", image: "", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มหมูสับ", price: 15 }, { label: "ไข่ดาว", price: 10 }] },
+    { id: 2, name: "ข้าวไข่เจียวหมูสับ", nameEn: "Minced Pork Omelette Rice", price: 45, category: "อาหารจานเดียว", emoji: "🍳", image: "", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มหมูสับ", price: 15 }, { label: "เพิ่มไข่", price: 10 }] },
+    { id: 3, name: "ข้าวผัดกุ้ง", nameEn: "Shrimp Fried Rice", price: 65, category: "อาหารจานเดียว", emoji: "🍤", image: "", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มกุ้ง", price: 20 }, { label: "ไข่ดาว", price: 10 }] },
+    { id: 4, name: "ผัดซีอิ๊วหมู", nameEn: "Pork Pad See Ew", price: 55, category: "เมนูเส้น", emoji: "🍜", image: "", popular: false, options: [{ label: "เพิ่มเส้น", price: 10 }, { label: "เพิ่มหมู", price: 15 }, { label: "เพิ่มผัก", price: 5 }] },
+    { id: 5, name: "ราดหน้าหมู", nameEn: "Pork Rad Na", price: 55, category: "เมนูเส้น", emoji: "🥘", image: "", popular: false, options: [{ label: "เพิ่มเส้น", price: 10 }, { label: "เพิ่มหมู", price: 15 }, { label: "เพิ่มผัก", price: 5 }] },
+    { id: 6, name: "ต้มยำกุ้ง", nameEn: "Tom Yum Shrimp", price: 85, category: "กับข้าว", emoji: "🍲", image: "", popular: true, options: [{ label: "เพิ่มกุ้ง", price: 25 }, { label: "เพิ่มเห็ด", price: 15 }] },
+    { id: 7, name: "ผัดผักรวม", nameEn: "Stir-fried Mixed Vegetables", price: 50, category: "กับข้าว", emoji: "🥦", image: "", popular: false, options: [{ label: "เพิ่มผัก", price: 10 }, { label: "เพิ่มหมู", price: 15 }] },
+    { id: 8, name: "ไอศกรีมวานิลลา", nameEn: "Vanilla Ice Cream", price: 35, category: "ของหวาน", emoji: "🍨", image: "", popular: false, options: [{ label: "เพิ่มท็อปปิ้ง", price: 10 }] },
+    { id: 9, name: "ชาไทย", nameEn: "Thai Milk Tea", price: 30, category: "เครื่องดื่ม", emoji: "🧋", image: "", popular: true, options: [{ label: "เพิ่มไข่มุก", price: 10 }, { label: "หวานน้อย", price: 0 }] }
 ];
 
 const translations = {
     th: {
         home: "หน้าแรก", popular: "เมนูยอดนิยม", menu: "เมนูอาหาร", about: "เกี่ยวกับเรา", reviews: "รีวิว",
-        login: "เข้าสู่ระบบ", cart: "ตะกร้า", heroLine1: "หิวเมื่อไหร่", heroLine2: "ก็แวะมา",
+        login: "เข้าสู่ระบบ", logout: "ออกจากระบบ", cart: "ตะกร้า", heroLine1: "หิวเมื่อไหร่", heroLine2: "ก็แวะมา",
         shopName: "ตามสั่งจานเด็ด", heroDescription: "อร่อยทุกจาน สดใหม่ทุกวัน เลือกเมนูที่ชอบ แล้วให้เราทำความอร่อยถึงมือคุณ",
         chooseMenu: "เลือกเมนูอาหาร", freshFood: "อร่อย สดใหม่ ทุกจาน", popularTitle: "เมนูยอดนิยม",
         seeAll: "ดูเมนูทั้งหมด →", menuTitle: "เมนูอาหารทั้งหมด", searchPlaceholder: "ค้นหาเมนูอาหาร...",
@@ -42,7 +42,7 @@ const translations = {
     },
     en: {
         home: "Home", popular: "Popular", menu: "Menu", about: "About Us", reviews: "Reviews",
-        login: "Login", cart: "Cart", heroLine1: "Feeling Hungry?", heroLine2: "Come and Enjoy",
+        login: "Login", logout: "Logout", cart: "Cart", heroLine1: "Feeling Hungry?", heroLine2: "Come and Enjoy",
         shopName: "Our Delicious Food", heroDescription: "Fresh and delicious food every day. Choose your favorite dishes and enjoy every meal.",
         chooseMenu: "Explore Menu", freshFood: "Fresh and Delicious", popularTitle: "Popular Dishes",
         seeAll: "See All Menu →", menuTitle: "Our Menu", searchPlaceholder: "Search for food...",
@@ -76,6 +76,9 @@ let authToken = localStorage.getItem("tamSangToken") || "";
 let currentUser = JSON.parse(localStorage.getItem("tamSangUser") || "null");
 let pendingFoodImage = "";
 let authMode = "login";
+let activeOptionFood = null;
+let activeOptionQty = 1;
+let editingCartIndex = null;
 
 const t = key => translations[currentLanguage][key] || key;
 const saveCart = () => localStorage.setItem("tamSangCart", JSON.stringify(cart));
@@ -93,13 +96,45 @@ function escapeHTML(value) {
     }[char]));
 }
 
+function parseOptionsText(text) {
+    return String(text || "")
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+            const [label, price] = line.split(":");
+            return { label: (label || "").trim(), price: Math.max(0, Number(price || 0)) };
+        })
+        .filter(item => item.label);
+}
+
+function getItemUnitPrice(food, item) {
+    const extra = (item.selectedOptions || []).reduce((sum, opt) => sum + Number(opt.price || 0), 0);
+    return Number(food.price || 0) + extra;
+}
+
 function updateAccountButton() {
     const btn = document.getElementById("accountBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
     if (!currentUser) {
         btn.textContent = t("login");
+        logoutBtn.style.display = "none";
         return;
     }
     btn.textContent = currentUser.role === "admin" ? `Admin: ${currentUser.name}` : currentUser.name;
+    logoutBtn.textContent = t("logout");
+    logoutBtn.style.display = "inline-flex";
+}
+
+function logoutUser() {
+    authToken = "";
+    currentUser = null;
+    localStorage.removeItem("tamSangToken");
+    localStorage.removeItem("tamSangUser");
+    document.getElementById("adminModal").classList.remove("show");
+    updateAccountButton();
+    renderFoods();
+    renderPopular();
 }
 
 function fileToCompressedDataURL(file, maxSize = 600) {
@@ -145,6 +180,7 @@ function renderFoodGrid(targetId, list) {
         grid.innerHTML = `<p class="empty-message">${t("emptyMenu")}</p>`;
         return;
     }
+    const isAdmin = currentUser?.role === "admin";
     grid.innerHTML = list.map(food => `
         <div class="food-card">
             ${renderFoodMedia(food)}
@@ -153,7 +189,10 @@ function renderFoodGrid(targetId, list) {
                 <p>${escapeHTML(food.category)}</p>
                 <div class="food-bottom">
                     <span class="food-price">${formatPrice(food.price)}</span>
-                    <button class="add-button" data-add="${food.id}">${t("addToCart")}</button>
+                    <div class="d-flex gap-1 flex-wrap">
+                        ${isAdmin ? `<button type="button" class="cart-button" data-quick-edit="${food.id}">แก้ไข</button>` : ""}
+                        <button type="button" class="add-button" data-open-option="${food.id}">${t("addToCart")}</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -181,7 +220,7 @@ function renderCart() {
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = cart.reduce((sum, item) => {
         const food = foods.find(p => p.id === item.id);
-        return sum + (food ? food.price * item.quantity : 0);
+        return sum + (food ? getItemUnitPrice(food, item) * item.quantity : 0);
     }, 0);
     const shipping = count > 0 ? SHIPPING_FEE : 0;
     const total = subtotal + shipping;
@@ -189,19 +228,23 @@ function renderCart() {
     document.getElementById("cartCount").textContent = count;
     cartItems.innerHTML = count === 0
         ? `<p class="empty-message">${t("emptyCart")}</p>`
-        : cart.map(item => {
+        : cart.map((item, idx) => {
             const food = foods.find(p => p.id === item.id);
             if (!food) return "";
+            const optText = (item.selectedOptions || []).map(o => `+${o.label} (${o.price})`).join(", ");
             return `
                 <div class="cart-item">
                     <div>
                         <h4>${escapeHTML(getFoodName(food))}</h4>
-                        <p>${formatPrice(food.price)}</p>
+                        <p>${formatPrice(getItemUnitPrice(food, item))}</p>
+                        ${optText ? `<small style="color:#666;">${escapeHTML(optText)}</small>` : ""}
+                        ${item.note ? `<div><small style="color:#888;">หมายเหตุ: ${escapeHTML(item.note)}</small></div>` : ""}
+                        <button type="button" class="cart-button mt-1" data-edit-cart="${idx}">แก้ไขตัวเลือก</button>
                     </div>
                     <div class="quantity-control">
-                        <button data-quantity="${food.id}" data-amount="-1">-</button>
+                        <button data-cart-qty="${idx}" data-amount="-1">-</button>
                         <span>${item.quantity}</span>
-                        <button data-quantity="${food.id}" data-amount="1">+</button>
+                        <button data-cart-qty="${idx}" data-amount="1">+</button>
                     </div>
                 </div>
             `;
@@ -260,6 +303,54 @@ function renderAdminPanel() {
     `).join("");
 }
 
+function openOptionModal(food, cartIndex = null) {
+    activeOptionFood = food;
+    editingCartIndex = cartIndex;
+    const existing = cartIndex !== null ? cart[cartIndex] : null;
+    activeOptionQty = existing ? existing.quantity : 1;
+
+    document.getElementById("optionFoodName").textContent = getFoodName(food);
+    document.getElementById("optionBasePrice").textContent = `ราคาเริ่มต้น ${formatPrice(food.price)}`;
+    document.getElementById("optQtyValue").textContent = activeOptionQty;
+    document.getElementById("optionNote").value = existing?.note || "";
+
+    const opts = Array.isArray(food.options) && food.options.length
+        ? food.options
+        : [
+            { label: "เพิ่มข้าว", price: 10 },
+            { label: "เพิ่มเนื้อ", price: 15 },
+            { label: "เพิ่มผัก", price: 5 }
+        ];
+    const selectedLabels = new Set((existing?.selectedOptions || []).map(o => o.label));
+
+    document.getElementById("optionChoicesList").innerHTML = opts.map(opt => `
+        <label class="d-flex justify-content-between align-items-center border rounded p-2">
+            <span>
+                <input type="checkbox" class="form-check-input me-2 option-check" data-label="${escapeHTML(opt.label)}" data-price="${opt.price}" ${selectedLabels.has(opt.label) ? "checked" : ""}>
+                ${escapeHTML(opt.label)}
+            </span>
+            <strong>+${opt.price} บาท</strong>
+        </label>
+    `).join("");
+
+    document.getElementById("confirmOptionBtn").textContent = cartIndex !== null ? "บันทึกการแก้ไข" : "เพิ่มลงตะกร้า";
+    document.getElementById("optionModal").classList.add("show");
+}
+
+function fillAdminFoodForm(food) {
+    renderAdminPanel();
+    document.getElementById("editFoodId").value = food.id;
+    document.getElementById("foodName").value = food.name;
+    document.getElementById("foodNameEn").value = food.nameEn || "";
+    document.getElementById("foodPrice").value = food.price;
+    document.getElementById("foodCategorySelect").value = food.category;
+    document.getElementById("foodEmoji").value = food.emoji || "🍽️";
+    document.getElementById("foodPopular").checked = Boolean(food.popular);
+    document.getElementById("foodOptionsText").value = (food.options || []).map(o => `${o.label}:${o.price}`).join("\n");
+    pendingFoodImage = "";
+    document.getElementById("adminModal").classList.add("show");
+}
+
 function changeLanguage(language) {
     currentLanguage = language;
     localStorage.setItem("tamSangLanguage", language);
@@ -315,8 +406,9 @@ function setAuthMode(mode) {
     authMode = mode;
     document.getElementById("authTitle").textContent = mode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
     document.getElementById("authSubmit").textContent = mode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
-    document.getElementById("authName").style.display = mode === "register" ? "block" : "none";
-    document.getElementById("authName").required = false;
+    const nameInput = document.getElementById("authName");
+    nameInput.classList.toggle("d-none", mode !== "register");
+    nameInput.required = false;
     document.getElementById("tabLogin").classList.toggle("active", mode === "login");
     document.getElementById("tabRegister").classList.toggle("active", mode === "register");
 }
@@ -324,6 +416,7 @@ function setAuthMode(mode) {
 document.getElementById("languageSelect").addEventListener("change", e => changeLanguage(e.target.value));
 document.getElementById("searchInput").addEventListener("input", renderFoods);
 document.getElementById("sortSelect").addEventListener("change", renderFoods);
+document.getElementById("logoutBtn").addEventListener("click", logoutUser);
 
 document.addEventListener("click", e => {
     const catBtn = e.target.closest(".category-list .category-btn");
@@ -333,30 +426,38 @@ document.addEventListener("click", e => {
         selectedCategory = catBtn.dataset.category;
         renderFoods();
     }
-    const addBtn = e.target.closest("[data-add]");
-    if (addBtn) {
-        const food = foods.find(item => item.id === Number(addBtn.dataset.add));
-        if (!food) return;
-        const item = cart.find(p => p.id === food.id);
-        if (item) item.quantity++;
-        else cart.push({ id: food.id, quantity: 1 });
-        saveCart();
-        renderCart();
+    const optBtn = e.target.closest("[data-open-option]");
+    if (optBtn) {
+        const food = foods.find(f => f.id === Number(optBtn.dataset.openOption));
+        if (food) openOptionModal(food);
     }
-    const qtyBtn = e.target.closest("[data-quantity]");
+    const quickEditBtn = e.target.closest("[data-quick-edit]");
+    if (quickEditBtn) {
+        const food = foods.find(f => f.id === Number(quickEditBtn.dataset.quickEdit));
+        if (food) fillAdminFoodForm(food);
+    }
+    const editCartBtn = e.target.closest("[data-edit-cart]");
+    if (editCartBtn) {
+        const idx = Number(editCartBtn.dataset.editCart);
+        const item = cart[idx];
+        const food = item && foods.find(f => f.id === item.id);
+        if (food) openOptionModal(food, idx);
+    }
+    const qtyBtn = e.target.closest("[data-cart-qty]");
     if (qtyBtn) {
-        const item = cart.find(p => p.id === Number(qtyBtn.dataset.quantity));
+        const idx = Number(qtyBtn.dataset.cartQty);
+        const item = cart[idx];
         if (!item) return;
         item.quantity += Number(qtyBtn.dataset.amount);
-        if (item.quantity <= 0) cart = cart.filter(p => p.id !== Number(qtyBtn.dataset.quantity));
+        if (item.quantity <= 0) cart.splice(idx, 1);
         saveCart();
         renderCart();
     }
 });
 
 document.getElementById("cartButton").addEventListener("click", () => {
-    if (!cart.length) return alert(t("emptyCartAlert"));
-    window.location.href = "order.html";
+    renderCart();
+    document.getElementById("cartOverlay").classList.add("show");
 });
 document.getElementById("checkoutBtn").addEventListener("click", () => {
     if (!cart.length) return alert(t("emptyCartAlert"));
@@ -369,6 +470,30 @@ document.getElementById("cartOverlay").addEventListener("click", e => {
 document.getElementById("closeCheckout").addEventListener("click", () => document.getElementById("checkoutModal").classList.remove("show"));
 document.getElementById("checkoutModal").addEventListener("click", e => {
     if (e.target.id === "checkoutModal") e.currentTarget.classList.remove("show");
+});
+
+document.getElementById("closeOption").addEventListener("click", () => document.getElementById("optionModal").classList.remove("show"));
+document.getElementById("optQtyMinus").addEventListener("click", () => {
+    activeOptionQty = Math.max(1, activeOptionQty - 1);
+    document.getElementById("optQtyValue").textContent = activeOptionQty;
+});
+document.getElementById("optQtyPlus").addEventListener("click", () => {
+    activeOptionQty += 1;
+    document.getElementById("optQtyValue").textContent = activeOptionQty;
+});
+document.getElementById("confirmOptionBtn").addEventListener("click", () => {
+    if (!activeOptionFood) return;
+    const selectedOptions = [...document.querySelectorAll(".option-check:checked")].map(el => ({
+        label: el.dataset.label,
+        price: Number(el.dataset.price || 0)
+    }));
+    const note = document.getElementById("optionNote").value.trim();
+    const itemData = { id: activeOptionFood.id, quantity: activeOptionQty, selectedOptions, note };
+    if (editingCartIndex !== null) cart[editingCartIndex] = itemData;
+    else cart.push(itemData);
+    saveCart();
+    renderCart();
+    document.getElementById("optionModal").classList.remove("show");
 });
 
 document.getElementById("checkoutForm").addEventListener("submit", e => {
@@ -419,13 +544,7 @@ document.getElementById("accountBtn").addEventListener("click", () => {
         return;
     }
     if (currentUser) {
-        if (confirm(`ออกจากระบบบัญชี ${currentUser.username || currentUser.name}?`)) {
-            authToken = "";
-            currentUser = null;
-            localStorage.removeItem("tamSangToken");
-            localStorage.removeItem("tamSangUser");
-            updateAccountButton();
-        }
+        logoutUser();
         return;
     }
     document.getElementById("authModal").classList.add("show");
@@ -458,6 +577,8 @@ document.getElementById("authForm").addEventListener("submit", async e => {
     localStorage.setItem("tamSangUser", JSON.stringify(currentUser));
     document.getElementById("authModal").classList.remove("show");
     updateAccountButton();
+    renderFoods();
+    renderPopular();
     if (currentUser.role === "admin") {
         renderAdminPanel();
         document.getElementById("adminModal").classList.add("show");
@@ -495,6 +616,7 @@ document.getElementById("foodAdminForm").addEventListener("submit", async e => {
         category: document.getElementById("foodCategorySelect").value,
         emoji: document.getElementById("foodEmoji").value.trim() || "🍽️",
         popular: document.getElementById("foodPopular").checked,
+        options: parseOptionsText(document.getElementById("foodOptionsText").value),
         ...(pendingFoodImage ? { image: pendingFoodImage } : {})
     };
     const url = editId ? `${API_BASE}/api/foods/${editId}` : `${API_BASE}/api/foods`;
@@ -509,6 +631,7 @@ document.getElementById("foodAdminForm").addEventListener("submit", async e => {
 document.getElementById("resetFoodFormBtn").addEventListener("click", () => {
     document.getElementById("editFoodId").value = "";
     document.getElementById("foodAdminForm").reset();
+    document.getElementById("foodOptionsText").value = "";
     pendingFoodImage = "";
 });
 
@@ -526,27 +649,21 @@ document.getElementById("adminModal").addEventListener("click", async e => {
     const editFoodId = e.target.dataset.editFood;
     if (editFoodId) {
         const food = foods.find(f => String(f.id) === String(editFoodId));
-        if (!food) return;
-        document.getElementById("editFoodId").value = food.id;
-        document.getElementById("foodName").value = food.name;
-        document.getElementById("foodNameEn").value = food.nameEn || "";
-        document.getElementById("foodPrice").value = food.price;
-        document.getElementById("foodCategorySelect").value = food.category;
-        document.getElementById("foodEmoji").value = food.emoji || "🍽️";
-        document.getElementById("foodPopular").checked = Boolean(food.popular);
-        pendingFoodImage = "";
+        if (food) fillAdminFoodForm(food);
     }
 });
 
-document.getElementById("mobileMenu").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("show"));
-document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => document.getElementById("mainNav").classList.remove("show")));
+document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => {
+    const nav = document.getElementById("mainNav");
+    if (nav.classList.contains("show")) nav.classList.remove("show");
+}));
 document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
         document.getElementById("cartOverlay").classList.remove("show");
         document.getElementById("checkoutModal").classList.remove("show");
         document.getElementById("authModal").classList.remove("show");
+        document.getElementById("optionModal").classList.remove("show");
         document.getElementById("adminModal").classList.remove("show");
-        document.getElementById("mainNav").classList.remove("show");
     }
 });
 

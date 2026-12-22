@@ -33,6 +33,7 @@
                     <option value="en">EN</option>
                 </select>
                 <button class="cart-button" id="accountBtn" data-i18n="login">เข้าสู่ระบบ</button>
+                <button class="cart-button" id="logoutBtn" style="display:none;">ออกจากระบบ</button>
                 <button class="cart-button" id="cartButton">
                     <span data-i18n="cart">ตะกร้า</span>
                     <span id="cartCount">0</span>
@@ -72,7 +73,7 @@
                 </div>
                 <a href="#menu" class="more-link" data-i18n="seeAll">ดูเมนูทั้งหมด →</a>
             </div>
-            <div class="food-grid row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="popularGrid"></div>
+            <div class="food-grid" id="popularGrid"></div>
         </div>
     </section>
 
@@ -102,7 +103,7 @@
                 <button class="category-btn active" data-category="ทั้งหมด" data-i18n="all">ทั้งหมด</button>
             </div>
 
-            <div class="food-grid row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="menuGrid"></div>
+            <div class="food-grid" id="menuGrid"></div>
         </div>
     </section>
 
@@ -247,6 +248,25 @@
     </div>
 </div>
 
+<div class="modal-overlay" id="optionModal">
+    <div class="modal-box" style="max-width:460px;width:95vw;">
+        <button class="modal-close" id="closeOption">✕</button>
+        <h2 id="optionFoodName">เลือกตัวเลือกอาหาร</h2>
+        <p id="optionBasePrice" style="color:#666;margin-bottom:12px;"></p>
+        <div id="optionChoicesList" class="d-flex flex-column gap-2 mb-3"></div>
+        <textarea id="optionNote" placeholder="หมายเหตุเพิ่มเติม (เช่น ไม่เผ็ด, ไม่ใส่ผัก)" rows="2" class="form-control mb-3"></textarea>
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <strong>จำนวน</strong>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="cart-button" id="optQtyMinus">-</button>
+                <span id="optQtyValue" style="min-width:24px;text-align:center;">1</span>
+                <button type="button" class="cart-button" id="optQtyPlus">+</button>
+            </div>
+        </div>
+        <button type="button" class="main-button full-button" id="confirmOptionBtn">เพิ่มลงตะกร้า</button>
+    </div>
+</div>
+
 <div class="modal-overlay" id="adminModal">
     <div class="modal-box" style="width:760px;max-width:95vw;">
         <button class="modal-close" id="closeAdmin">✕</button>
@@ -273,6 +293,10 @@
                 <label class="d-flex align-items-center gap-2">
                     <input type="checkbox" id="foodPopular"> เมนูยอดนิยม
                 </label>
+            </div>
+            <div class="col-12">
+                <label class="form-label mb-1"><strong>ตัวเลือกเพิ่มเติม (บรรทัดละ 1 รายการ รูปแบบ ชื่อ:ราคา)</strong></label>
+                <textarea id="foodOptionsText" rows="3" class="form-control" placeholder="เพิ่มข้าว:10&#10;เพิ่มเนื้อ:15&#10;เพิ่มผัก:5&#10;ไข่ดาว:10"></textarea>
             </div>
             <div class="col-12 d-flex gap-2">
                 <button type="submit" class="main-button" id="saveFoodBtn">บันทึกสินค้า</button>
