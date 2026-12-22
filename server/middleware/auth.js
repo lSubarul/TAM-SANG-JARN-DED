@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 
-const SECRET = process.env.AUTH_SECRET || "tam-sang-dev-secret-change-me";
+const SECRET = process.env.AUTH_SECRET || (process.env.NODE_ENV === "production" ? "" : "tam-sang-local-development-only");
+if (!SECRET) throw new Error("AUTH_SECRET must be configured in production.");
 
 function hashPassword(password) {
     const salt = crypto.randomBytes(16).toString("hex");
@@ -32,9 +33,13 @@ function verifyToken(token) {
     const sigBuf = Buffer.from(sig);
     const expBuf = Buffer.from(expected);
     if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
-    const parsed = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
-    if (!parsed.exp || Date.now() > parsed.exp) return null;
-    return parsed;
+    try {
+        const parsed = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
+        if (!parsed.exp || Date.now() > parsed.exp) return null;
+        return parsed;
+    } catch (error) {
+        return null;
+    }
 }
 
 function requireAuth(req, res, next) {

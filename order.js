@@ -13,15 +13,33 @@ const FALLBACK_FOODS = [
 const API_BASE = (window.APP_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
 const SHIPPING_FEE = 20;
 
+function readStoredJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (error) {
+        console.warn(`Ignoring invalid local data: ${key}`, error);
+        localStorage.removeItem(key);
+        return fallback;
+    }
+}
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+}
+
 let foods = [...FALLBACK_FOODS];
-let cart = JSON.parse(localStorage.getItem("tamSangCart")) || [];
-let address = JSON.parse(localStorage.getItem("tamSangAddress")) || {};
+let cart = readStoredJSON("tamSangCart", []);
+let address = readStoredJSON("tamSangAddress", {});
 let selectedPayment = localStorage.getItem("tamSangPayment") || "";
+cart = Array.isArray(cart) ? cart.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.quantity) > 0).map(item => ({ ...item, id: Number(item.id), quantity: Math.min(99, Math.floor(Number(item.quantity))) })) : [];
 
 const saveCart = () => localStorage.setItem("tamSangCart", JSON.stringify(cart));
 const formatPrice = price => price.toLocaleString("th-TH") + " บาท";
 const getFood = id => foods.find(food => food.id === Number(id));
-const getUnitPrice = (food, item) => Number(food.price || 0) + (item.selectedOptions || []).reduce((s, o) => s + Number(o.price || 0), 0);
+const getUnitPrice = (food, item) => Number(food.price || 0) + (item.selectedOptions || []).reduce((sum, selected) => {
+    const trustedOption = (food.options || []).find(option => option.label === selected.label);
+    return sum + (trustedOption ? Number(trustedOption.price) || 0 : 0);
+}, 0);
 const getSubtotal = () => cart.reduce((sum, item) => {
     const food = getFood(item.id);
     return sum + (food ? getUnitPrice(food, item) * item.quantity : 0);
@@ -55,15 +73,15 @@ function renderOrder() {
     orderItems.innerHTML = cart.map((item, idx) => {
         const food = getFood(item.id);
         const unitPrice = getUnitPrice(food, item);
-        const optText = (item.selectedOptions || []).map(o => `+${o.label} (${o.price})`).join(", ");
+        const optText = (item.selectedOptions || []).map(o => `+${escapeHTML(o.label)} (${Number(o.price) || 0})`).join(", ");
         return `
             <div class="order-product">
-                <div class="order-product-image">${food.image ? `<img src="${food.image}" alt="${food.name}" style="width:100%;height:100%;object-fit:cover;border-radius:5px;">` : (food.emoji || "🍽️")}</div>
+                <div class="order-product-image">${food.image && /^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(food.image) ? `<img loading="lazy" src="${escapeHTML(food.image)}" alt="${escapeHTML(food.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:5px;">` : escapeHTML(food.emoji || "🍽️")}</div>
                 <div class="order-product-info">
-                    <h3>${food.name}</h3>
+                    <h3>${escapeHTML(food.name)}</h3>
                     <p>${formatPrice(unitPrice)} / จาน</p>
                     ${optText ? `<p>ตัวเลือก: ${optText}</p>` : ""}
-                    ${item.note ? `<p>หมายเหตุ: ${item.note}</p>` : ""}
+                    ${item.note ? `<p>หมายเหตุ: ${escapeHTML(item.note)}</p>` : ""}
                     <div class="order-product-actions">
                         <button type="button" class="edit-product-button" data-edit-idx="${idx}">แก้ไขหมายเหตุ</button>
                         <div class="quantity-control">
@@ -99,7 +117,7 @@ function renderPopularFoods() {
     document.getElementById("popularOrderGrid").innerHTML = foods.filter(f => f.popular).map(food => `
         <div class="popular-order-item">
             <div class="food-emoji">${food.emoji || "🍽️"}</div>
-            <h4>${food.name}</h4>
+            <h4>${escapeHTML(food.name)}</h4>
             <p>${formatPrice(food.price)}</p>
             <button type="button" data-add="${food.id}">+ เพิ่ม</button>
         </div>
@@ -109,7 +127,7 @@ function renderPopularFoods() {
 function renderAddress() {
     const display = document.getElementById("addressDisplay");
     display.innerHTML = (address.name && address.phone && address.address)
-        ? `<strong>${address.name}</strong><p>${address.phone}</p><p>${address.address}</p>`
+        ? `<strong>${escapeHTML(address.name)}</strong><p>${escapeHTML(address.phone)}</p><p>${escapeHTML(address.address)}</p>`
         : "<p>กรุณาเพิ่มที่อยู่จัดส่ง</p>";
     document.getElementById("customerName").value = address.name || "";
     document.getElementById("customerPhone").value = address.phone || "";
@@ -162,13 +180,22 @@ document.addEventListener("click", e => {
     }
 });
 
+
+document.getElementById("mobileMenu")?.addEventListener("click", () => {
+    document.getElementById("mainNav")?.classList.toggle("show");
+});
+document.getElementById("accountBtn")?.addEventListener("click", () => {
+    window.location.href = "index.html";
+});
+
 document.getElementById("editAddress").addEventListener("click", () => document.getElementById("addressForm").classList.toggle("show"));
 document.getElementById("saveAddress").addEventListener("click", () => {
     const name = document.getElementById("customerName").value.trim();
     const phone = document.getElementById("customerPhone").value.trim();
     const addr = document.getElementById("customerAddress").value.trim();
     if (!name || !phone || !addr) return alert("กรุณากรอกข้อมูลที่อยู่ให้ครบถ้วน");
-    if (!/^[0-9]{9,10}$/.test(phone)) return alert("กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก");
+    if (name.length > 100 || addr.length > 500) return alert("ชื่อหรือที่อยู่ยาวเกินกำหนด");
+    if (!/^(0[0-9]{8,9})$/.test(phone)) return alert("กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก");
     address = { name, phone, address: addr };
     localStorage.setItem("tamSangAddress", JSON.stringify(address));
     document.getElementById("addressForm").classList.remove("show");
@@ -219,7 +246,12 @@ document.getElementById("confirmOrder").addEventListener("click", async () => {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(order)
             });
-            if (!res.ok) throw new Error("บันทึกคำสั่งซื้อไม่สำเร็จ");
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(result.message || "บันทึกคำสั่งซื้อไม่สำเร็จ");
+            order.orderId = result.orderId || order.orderId;
+            order.subtotal = Number(result.subtotal ?? order.subtotal);
+            order.shipping = Number(result.shipping ?? order.shipping);
+            order.total = Number(result.total ?? order.total);
         }
         localStorage.setItem("tamSangLastOrder", JSON.stringify(order));
         cart = [];
@@ -232,4 +264,4 @@ document.getElementById("confirmOrder").addEventListener("click", async () => {
     }
 });
 
-loadFoodsFromAPI().then(renderOrder);
+loadFoodsFromAPI().then(renderOrder).catch(error => { console.error(error); renderOrder(); });
