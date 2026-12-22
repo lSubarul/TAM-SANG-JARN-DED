@@ -10,43 +10,39 @@
 </head>
 <body>
 
-<header>
-    <nav class="navbar navbar-expand-lg">
-        <div class="container navbar">
-            <a href="#home" class="logo navbar-brand">TAM SANG <span>JARN DED.</span></a>
+<header class="site-header">
+    <div class="container navbar-wrap">
+        <a href="#home" class="logo">TAM SANG <span>JARN DED.</span></a>
 
-            <button class="menu-toggle navbar-toggler" id="mobileMenu" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        <button class="menu-toggle" id="mobileMenu" type="button" aria-label="Toggle navigation">☰</button>
 
-            <div class="collapse navbar-collapse" id="mainNav">
-                <nav class="navbar-nav mx-auto">
-                    <a class="nav-link" href="#home" data-i18n="home">หน้าแรก</a>
-                    <a class="nav-link" href="#popular" data-i18n="popular">เมนูยอดนิยม</a>
-                    <a class="nav-link" href="#menu" data-i18n="menu">เมนูอาหาร</a>
-                    <a class="nav-link" href="#about" data-i18n="about">เกี่ยวกับเรา</a>
-                    <a class="nav-link" href="#reviews" data-i18n="reviews">รีวิว</a>
-                </nav>
-            </div>
+        <nav class="main-nav" id="mainNav">
+            <a href="#home" data-i18n="home">หน้าแรก</a>
+            <a href="#popular" data-i18n="popular">เมนูยอดนิยม</a>
+            <a href="#menu" data-i18n="menu">เมนูอาหาร</a>
+            <a href="#about" data-i18n="about">เกี่ยวกับเรา</a>
+            <a href="#reviews" data-i18n="reviews">รีวิว</a>
+        </nav>
 
-            <div class="nav-actions">
-                <select id="languageSelect" aria-label="Select language">
-                    <option value="th">TH</option>
-                    <option value="en">EN</option>
-                </select>
-                <button class="cart-button" id="accountBtn" data-i18n="login">เข้าสู่ระบบ</button>
-                <button class="cart-button" id="logoutBtn" style="display:none;">ออกจากระบบ</button>
-                <button class="cart-button" id="cartButton">
-                    <span data-i18n="cart">ตะกร้า</span>
-                    <span id="cartCount">0</span>
-                </button>
-            </div>
+        <div class="nav-actions">
+            <select id="languageSelect" aria-label="Select language">
+                <option value="th">TH</option>
+                <option value="en">EN</option>
+            </select>
+            <button class="cart-button" id="accountBtn" data-i18n="login">เข้าสู่ระบบ</button>
+            <button class="cart-button" id="logoutBtn" style="display:none;">ออกจากระบบ</button>
+            <button class="cart-button" id="cartButton">
+                <span data-i18n="cart">ตะกร้า</span>
+                <span id="cartCount">0</span>
+            </button>
         </div>
-    </nav>
+    </div>
 </header>
 
 <main>
     <section class="hero" id="home">
-        <div class="container hero-content row align-items-center g-4 mx-auto">
-            <div class="hero-text col-12 col-lg-7">
+        <div class="container hero-content">
+            <div class="hero-text">
                 <p class="small-title">WELCOME TO TAM SANG JARN DED</p>
                 <h1>
                     <span data-i18n="heroLine1">หิวเมื่อไหร่</span><br>
@@ -57,7 +53,7 @@
                 <a href="#menu" class="main-button" data-i18n="chooseMenu">เลือกเมนูอาหาร</a>
             </div>
 
-            <div class="hero-image col-12 col-lg-5">
+            <div class="hero-image">
                 <div class="food-circle">🍳</div>
                 <div class="food-label" data-i18n="freshFood">อร่อย สดใหม่ ทุกจาน</div>
             </div>
@@ -86,17 +82,13 @@
                 </div>
             </div>
 
-            <div class="menu-tools row g-3">
-                <div class="col-12 col-md-8">
-                    <input type="text" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder" placeholder="ค้นหาเมนูอาหาร...">
-                </div>
-                <div class="col-12 col-md-4">
-                    <select id="sortSelect" class="form-select">
-                        <option value="default" data-i18n="sortDefault">เรียงตามปกติ</option>
-                        <option value="low" data-i18n="sortLow">ราคาน้อยไปมาก</option>
-                        <option value="high" data-i18n="sortHigh">ราคามากไปน้อย</option>
-                    </select>
-                </div>
+            <div class="menu-tools">
+                <input type="text" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder" placeholder="ค้นหาเมนูอาหาร...">
+                <select id="sortSelect" class="form-select">
+                    <option value="default" data-i18n="sortDefault">เรียงตามปกติ</option>
+                    <option value="low" data-i18n="sortLow">ราคาน้อยไปมาก</option>
+                    <option value="high" data-i18n="sortHigh">ราคามากไปน้อย</option>
+                </select>
             </div>
 
             <div class="category-list">
@@ -108,9 +100,9 @@
     </section>
 
     <section class="section about-section" id="about">
-        <div class="container about-content row align-items-center g-4 mx-auto">
-            <div class="about-icon col-12 col-md-3">🍽️</div>
-            <div class="col-12 col-md-9">
+        <div class="container about-content">
+            <div class="about-icon">🍽️</div>
+            <div>
                 <p class="small-title">ABOUT US</p>
                 <h2 data-i18n="aboutTitle">เรื่องราวของร้านตามสั่งจานเด็ด</h2>
                 <p data-i18n="aboutDescription">เราอยากให้ทุกมื้ออาหารเป็นมื้อที่พิเศษ ด้วยวัตถุดิบสดใหม่ ปรุงอาหารอย่างใส่ใจ และมีเมนูหลากหลายให้เลือกในราคาที่เข้าถึงง่าย</p>
@@ -145,8 +137,8 @@
                 </div>
             </div>
 
-            <div class="review-layout row g-4">
-                <div class="review-form-box col-12 col-lg-5">
+            <div class="review-layout">
+                <div class="review-form-box">
                     <h3 data-i18n="writeReview">เขียนรีวิวของคุณ</h3>
 
                     <form id="reviewForm">
@@ -166,19 +158,19 @@
                     </form>
                 </div>
 
-                <div class="review-list col-12 col-lg-7" id="reviewList"></div>
+                <div class="review-list" id="reviewList"></div>
             </div>
         </div>
     </section>
 </main>
 
 <footer>
-    <div class="container footer-content row g-3 mx-auto">
-        <div class="col-12 col-md-6">
+    <div class="container footer-content">
+        <div>
             <h2>TAM SANG <span>JARN DED.</span></h2>
             <p data-i18n="footerSlogan">อร่อยทุกจาน ถูกใจทุกมื้อ</p>
         </div>
-        <div class="col-12 col-md-6">
+        <div>
             <p data-i18n="contactUs">ติดต่อเรา</p>
             <p>โทร. 000-000-0000</p>
         </div>
