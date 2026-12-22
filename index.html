@@ -92,11 +92,6 @@
 
             <div class="category-list">
                 <button class="category-btn active" data-category="ทั้งหมด" data-i18n="all">ทั้งหมด</button>
-                <button class="category-btn" data-category="อาหารจานเดียว" data-i18n="singleDish">อาหารจานเดียว</button>
-                <button class="category-btn" data-category="เมนูเส้น" data-i18n="noodles">เมนูเส้น</button>
-                <button class="category-btn" data-category="กับข้าว" data-i18n="sideDish">กับข้าว</button>
-                <button class="category-btn" data-category="ของหวาน" data-i18n="dessert">ของหวาน</button>
-                <button class="category-btn" data-category="เครื่องดื่ม" data-i18n="drinks">เครื่องดื่ม</button>
             </div>
 
             <div class="food-grid" id="menuGrid"></div>
@@ -224,6 +219,59 @@
             <textarea id="customerAddress" data-i18n-placeholder="deliveryAddress" placeholder="ที่อยู่จัดส่ง" required></textarea>
             <button type="submit" class="main-button full-button" data-i18n="confirmOrderButton">ยืนยันการสั่งซื้อ</button>
         </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+        <button class="modal-close" id="closeAuth">✕</button>
+        <h2 id="authTitle">เข้าสู่ระบบ</h2>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <button type="button" class="category-btn active" id="tabLogin">เข้าสู่ระบบ</button>
+            <button type="button" class="category-btn" id="tabRegister">สมัครสมาชิก</button>
+        </div>
+        <form id="authForm">
+            <input type="text" id="authName" placeholder="ชื่อผู้ใช้" style="display:none;">
+            <input type="email" id="authEmail" placeholder="อีเมล" required>
+            <input type="password" id="authPassword" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" required>
+            <button type="submit" class="main-button full-button" id="authSubmit">เข้าสู่ระบบ</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="adminModal">
+    <div class="modal-box" style="width:760px;max-width:95vw;">
+        <button class="modal-close" id="closeAdmin">✕</button>
+        <h2>แผงผู้ดูแลระบบ (Admin)</h2>
+
+        <h3 style="margin-top:16px;">จัดการหมวดหมู่</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+            <input type="text" id="newCatName" placeholder="ชื่อหมวดหมู่ เช่น ของทอด" style="flex:1;min-width:180px;">
+            <input type="text" id="newCatEmoji" placeholder="อีโมจิ" value="🍤" style="width:80px;">
+            <button type="button" class="main-button" id="addCategoryBtn">+ เพิ่มหมวดหมู่</button>
+        </div>
+        <div id="adminCategoryList" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"></div>
+
+        <h3>เพิ่ม / แก้ไขสินค้า</h3>
+        <form id="foodAdminForm" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="hidden" id="editFoodId">
+            <input type="text" id="foodName" placeholder="ชื่อเมนู (TH)" required>
+            <input type="text" id="foodNameEn" placeholder="Menu Name (EN)">
+            <input type="number" id="foodPrice" placeholder="ราคา (บาท)" min="0" required>
+            <select id="foodCategorySelect"></select>
+            <input type="text" id="foodEmoji" placeholder="อีโมจิสำรอง" value="🍽️">
+            <input type="file" id="foodImageFile" accept="image/*">
+            <label style="grid-column:1/-1;display:flex;align-items:center;gap:8px;">
+                <input type="checkbox" id="foodPopular"> เมนูยอดนิยม
+            </label>
+            <div style="grid-column:1/-1;display:flex;gap:8px;">
+                <button type="submit" class="main-button" id="saveFoodBtn">บันทึกสินค้า</button>
+                <button type="button" class="cart-button" id="resetFoodFormBtn">ล้างฟอร์ม</button>
+            </div>
+        </form>
+
+        <h3 style="margin-top:18px;">รายการสินค้าทั้งหมด</h3>
+        <div id="adminFoodList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
     </div>
 </div>
 
