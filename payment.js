@@ -1,57 +1,24 @@
-
-const paymentOptions = document.querySelectorAll(
-    'input[name="paymentMethod"]'
-);
-
 const savedPayment = localStorage.getItem("tamSangPayment");
-
 if (savedPayment) {
-    const selectedOption = document.querySelector(
-        `input[name="paymentMethod"][value="${savedPayment}"]`
-    );
-
-    if (selectedOption) {
-        selectedOption.checked = true;
-    }
+    const selectedOption = document.querySelector(`input[name="paymentMethod"][value="${savedPayment}"]`);
+    if (selectedOption) selectedOption.checked = true;
 }
 
 document.getElementById("savePayment").addEventListener("click", () => {
-    const selected = document.querySelector(
-        'input[name="paymentMethod"]:checked'
-    );
-
-    if (!selected) {
-        alert("กรุณาเลือกวิธีชำระเงิน");
-        return;
-    }
-
+    const selected = document.querySelector('input[name="paymentMethod"]:checked');
+    if (!selected) return alert("กรุณาเลือกวิธีชำระเงิน");
     localStorage.setItem("tamSangPayment", selected.value);
-
     alert("บันทึกวิธีชำระเงินเรียบร้อยแล้ว");
-
     window.location.href = "order.html";
 });
 
-document.getElementById("backPayment").addEventListener("click", () => {
-    window.location.href = "order.html";
-});
+document.getElementById("backPayment").addEventListener("click", () => { window.location.href = "order.html"; });
+document.getElementById("mobileMenu").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("show"));
+document.getElementById("accountBtn").addEventListener("click", () => alert("ระบบเข้าสู่ระบบกำลังพัฒนา"));
 
-document.getElementById("mobileMenu").addEventListener("click", () => {
-    document.getElementById("mainNav").classList.toggle("show");
-});
-
-document.getElementById("accountBtn").addEventListener("click", () => {
-    alert("ระบบเข้าสู่ระบบกำลังพัฒนา");
-});
-
-document.getElementById("languageSelect").value =
-    localStorage.getItem("tamSangLanguage") || "th";
-
-document.getElementById("languageSelect").addEventListener("change", event => {
-    localStorage.setItem("tamSangLanguage", event.target.value);
-});
+const langSelect = document.getElementById("languageSelect");
+langSelect.value = localStorage.getItem("tamSangLanguage") || "th";
+langSelect.addEventListener("change", e => localStorage.setItem("tamSangLanguage", e.target.value));
 
 const cart = JSON.parse(localStorage.getItem("tamSangCart")) || [];
-
-document.getElementById("cartCount").textContent =
-    cart.reduce((total, item) => total + item.quantity, 0);
+document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);

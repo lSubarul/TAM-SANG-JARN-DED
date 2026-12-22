@@ -1,26 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>สรุปคำสั่งซื้อ | TAM SANG JARN DED</title>
-
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="order.css">
-
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <header>
     <div class="container navbar">
-        <a href="index.html" class="logo">
-            TAM SANG <span>JARN DED.</span>
-        </a>
-
+        <a href="index.html" class="logo">TAM SANG <span>JARN DED.</span></a>
         <button class="menu-toggle" id="mobileMenu">☰</button>
-
         <nav id="mainNav">
             <a href="index.html#home">หน้าแรก</a>
             <a href="index.html#popular">เมนูยอดนิยม</a>
@@ -28,43 +21,28 @@
             <a href="index.html#about">เกี่ยวกับเรา</a>
             <a href="index.html#reviews">รีวิว</a>
         </nav>
-
         <div class="nav-actions">
             <select id="languageSelect">
                 <option value="th">TH</option>
                 <option value="en">EN</option>
             </select>
-
-            <button class="cart-button" id="accountBtn">
-                เข้าสู่ระบบ
-            </button>
-
-            <a href="order.html" class="cart-button order-cart-button">
-                ตะกร้า <span id="cartCount">0</span>
-            </a>
+            <button class="cart-button" id="accountBtn">เข้าสู่ระบบ</button>
+            <a href="order.html" class="cart-button order-cart-button">ตะกร้า <span id="cartCount">0</span></a>
         </div>
     </div>
 </header>
 
 <main class="order-page">
     <div class="container">
-
         <div class="order-layout">
-
             <section class="order-left">
-
                 <div class="order-top">
                     <h2>รายการอาหารที่สั่ง</h2>
-                    <a href="index.html#menu" class="add-more-button">
-                        + สั่งอาหารเพิ่ม
-                    </a>
+                    <a href="index.html#menu" class="add-more-button">+ สั่งอาหารเพิ่ม</a>
                 </div>
 
                 <div class="order-items-box">
-                    <div class="order-items-heading">
-                        <h3 id="orderItemCount">0 รายการ</h3>
-                    </div>
-
+                    <div class="order-items-heading"><h3 id="orderItemCount">0 รายการ</h3></div>
                     <div id="orderItems"></div>
                 </div>
 
@@ -72,104 +50,51 @@
                     <h3>เมนูยอดนิยม</h3>
                     <div id="popularOrderGrid"></div>
                 </section>
-
             </section>
 
             <aside class="order-right">
-
                 <section class="delivery-box">
                     <div class="box-heading">
                         <h3>ที่อยู่จัดส่ง</h3>
                         <button id="editAddress">แก้ไข</button>
                     </div>
-
-                    <div id="addressDisplay">
-                        <p>กรุณาเพิ่มที่อยู่จัดส่ง</p>
-                    </div>
-
+                    <div id="addressDisplay"><p>กรุณาเพิ่มที่อยู่จัดส่ง</p></div>
                     <div id="addressForm" class="address-form">
                         <input type="text" id="customerName" placeholder="ชื่อผู้รับ">
                         <input type="tel" id="customerPhone" placeholder="เบอร์โทรศัพท์">
                         <textarea id="customerAddress" placeholder="ที่อยู่จัดส่ง"></textarea>
-                        <button id="saveAddress" class="main-button full-button">
-                            บันทึกที่อยู่
-                        </button>
+                        <button id="saveAddress" class="main-button full-button">บันทึกที่อยู่</button>
                     </div>
                 </section>
 
                 <section class="order-summary">
                     <h3>สรุปคำสั่งซื้อ</h3>
-
-                    <div class="summary-line">
-                        <span>ยอดรวมอาหาร</span>
-                        <strong id="orderSubtotal">0 บาท</strong>
-                    </div>
-
-                    <div class="summary-line">
-                        <span>ค่าจัดส่ง</span>
-                        <strong id="orderShipping">20 บาท</strong>
-                    </div>
-
-                    <div class="summary-line">
-                        <span>ส่วนลด</span>
-                        <strong id="orderDiscount">0 บาท</strong>
-                    </div>
-
-                    <div class="summary-total">
-                        <span>ยอดชำระสุทธิ</span>
-                        <strong id="orderTotal">0 บาท</strong>
-                    </div>
-
-                    <div class="payment-choice">
-                        <span>วิธีชำระเงิน</span>
-                        <a href="payment.html">เลือกวิธีชำระเงิน &gt;</a>
-                    </div>
-
-                    <div class="payment-choice">
-                        <span>ชำระโดย</span>
-                        <span id="selectedPayment">ยังไม่ได้เลือก</span>
-                    </div>
+                    <div class="summary-line"><span>ยอดรวมอาหาร</span><strong id="orderSubtotal">0 บาท</strong></div>
+                    <div class="summary-line"><span>ค่าจัดส่ง</span><strong id="orderShipping">20 บาท</strong></div>
+                    <div class="summary-line"><span>ส่วนลด</span><strong id="orderDiscount">0 บาท</strong></div>
+                    <div class="summary-total"><span>ยอดชำระสุทธิ</span><strong id="orderTotal">0 บาท</strong></div>
+                    <div class="payment-choice"><span>วิธีชำระเงิน</span><a href="payment.html">เลือกวิธีชำระเงิน &gt;</a></div>
+                    <div class="payment-choice"><span>ชำระโดย</span><span id="selectedPayment">ยังไม่ได้เลือก</span></div>
                 </section>
 
-                <button class="main-button full-button" id="confirmOrder">
-                    ยืนยันคำสั่งซื้อ
-                </button>
-
+                <button class="main-button full-button" id="confirmOrder">ยืนยันคำสั่งซื้อ</button>
             </aside>
-
         </div>
     </div>
 </main>
 
 <footer>
-    <div class="copyright">
-        © 2026 TAM SANG JARN DED. All Rights Reserved.
-    </div>
+    <div class="copyright">© 2026 TAM SANG JARN DED. All Rights Reserved.</div>
 </footer>
 
+<script src="config.js"></script>
 <script src="order.js"></script>
-
 <script>
-    document.getElementById("accountBtn").addEventListener("click", () => {
-        alert("ระบบเข้าสู่ระบบ");
-    });
-
-    document.getElementById("mobileMenu").addEventListener("click", () => {
-        document.getElementById("mainNav").classList.toggle("show");
-    });
-
+    document.getElementById("accountBtn").addEventListener("click", () => alert("ระบบเข้าสู่ระบบกำลังพัฒนา"));
+    document.getElementById("mobileMenu").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("show"));
     const savedLanguage = localStorage.getItem("tamSangLanguage") || "th";
     document.getElementById("languageSelect").value = savedLanguage;
-
-    document.getElementById("languageSelect").addEventListener("change", event => {
-        localStorage.setItem("tamSangLanguage", event.target.value);
-        alert("ระบบเปลี่ยนภาษาจะเชื่อมต่อในขั้นตอนถัดไป");
-    });
-
-    const cart = JSON.parse(localStorage.getItem("tamSangCart")) || [];
-    document.getElementById("cartCount").textContent =
-        cart.reduce((total, item) => total + item.quantity, 0);
+    document.getElementById("languageSelect").addEventListener("change", e => localStorage.setItem("tamSangLanguage", e.target.value));
 </script>
-
 </body>
 </html>
