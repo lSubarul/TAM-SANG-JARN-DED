@@ -1,13 +1,13 @@
 const FALLBACK_FOODS = [
-    { id: 1, name: "ข้าวกะเพราหมูสับ", price: 55, emoji: "🍛", popular: true },
-    { id: 2, name: "ข้าวไข่เจียวหมูสับ", price: 45, emoji: "🍳", popular: true },
-    { id: 3, name: "ข้าวผัดกุ้ง", price: 65, emoji: "🍤", popular: true },
-    { id: 4, name: "ผัดซีอิ๊วหมู", price: 55, emoji: "🍜", popular: false },
-    { id: 5, name: "ราดหน้าหมู", price: 55, emoji: "🥘", popular: false },
-    { id: 6, name: "ต้มยำกุ้ง", price: 85, emoji: "🍲", popular: true },
-    { id: 7, name: "ผัดผักรวม", price: 50, emoji: "🥦", popular: false },
-    { id: 8, name: "ไอศกรีมวานิลลา", price: 35, emoji: "🍨", popular: false },
-    { id: 9, name: "ชาไทย", price: 30, emoji: "🧋", popular: true }
+    { id: 1, name: "ข้าวกะเพราหมูสับ", price: 55, emoji: "🍛", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มหมูสับ", price: 15 }, { label: "ไข่ดาว", price: 10 }] },
+    { id: 2, name: "ข้าวไข่เจียวหมูสับ", price: 45, emoji: "🍳", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มหมูสับ", price: 15 }, { label: "เพิ่มไข่", price: 10 }] },
+    { id: 3, name: "ข้าวผัดกุ้ง", price: 65, emoji: "🍤", popular: true, options: [{ label: "เพิ่มข้าว", price: 10 }, { label: "เพิ่มกุ้ง", price: 20 }, { label: "ไข่ดาว", price: 10 }] },
+    { id: 4, name: "ผัดซีอิ๊วหมู", price: 55, emoji: "🍜", popular: false, options: [{ label: "เพิ่มเส้น", price: 10 }, { label: "เพิ่มหมู", price: 15 }, { label: "เพิ่มผัก", price: 5 }] },
+    { id: 5, name: "ราดหน้าหมู", price: 55, emoji: "🥘", popular: false, options: [{ label: "เพิ่มเส้น", price: 10 }, { label: "เพิ่มหมู", price: 15 }, { label: "เพิ่มผัก", price: 5 }] },
+    { id: 6, name: "ต้มยำกุ้ง", price: 85, emoji: "🍲", popular: true, options: [{ label: "เพิ่มกุ้ง", price: 25 }, { label: "เพิ่มเห็ด", price: 15 }] },
+    { id: 7, name: "ผัดผักรวม", price: 50, emoji: "🥦", popular: false, options: [{ label: "เพิ่มผัก", price: 10 }, { label: "เพิ่มหมู", price: 15 }] },
+    { id: 8, name: "ไอศกรีมวานิลลา", price: 35, emoji: "🍨", popular: false, options: [{ label: "เพิ่มท็อปปิ้ง", price: 10 }] },
+    { id: 9, name: "ชาไทย", price: 30, emoji: "🧋", popular: true, options: [{ label: "เพิ่มไข่มุก", price: 10 }, { label: "หวานน้อย", price: 0 }] }
 ];
 
 const API_BASE = (window.APP_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
@@ -21,9 +21,10 @@ let selectedPayment = localStorage.getItem("tamSangPayment") || "";
 const saveCart = () => localStorage.setItem("tamSangCart", JSON.stringify(cart));
 const formatPrice = price => price.toLocaleString("th-TH") + " บาท";
 const getFood = id => foods.find(food => food.id === Number(id));
+const getUnitPrice = (food, item) => Number(food.price || 0) + (item.selectedOptions || []).reduce((s, o) => s + Number(o.price || 0), 0);
 const getSubtotal = () => cart.reduce((sum, item) => {
     const food = getFood(item.id);
-    return sum + (food ? food.price * item.quantity : 0);
+    return sum + (food ? getUnitPrice(food, item) * item.quantity : 0);
 }, 0);
 const getItemCount = () => cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -51,25 +52,28 @@ function renderOrder() {
         return;
     }
 
-    orderItems.innerHTML = cart.map(item => {
+    orderItems.innerHTML = cart.map((item, idx) => {
         const food = getFood(item.id);
+        const unitPrice = getUnitPrice(food, item);
+        const optText = (item.selectedOptions || []).map(o => `+${o.label} (${o.price})`).join(", ");
         return `
             <div class="order-product">
-                <div class="order-product-image">${food.emoji}</div>
+                <div class="order-product-image">${food.image ? `<img src="${food.image}" alt="${food.name}" style="width:100%;height:100%;object-fit:cover;border-radius:5px;">` : (food.emoji || "🍽️")}</div>
                 <div class="order-product-info">
                     <h3>${food.name}</h3>
-                    <p>${formatPrice(food.price)} / จาน</p>
+                    <p>${formatPrice(unitPrice)} / จาน</p>
+                    ${optText ? `<p>ตัวเลือก: ${optText}</p>` : ""}
                     ${item.note ? `<p>หมายเหตุ: ${item.note}</p>` : ""}
                     <div class="order-product-actions">
-                        <button class="edit-product-button" data-edit="${food.id}">แก้ไข</button>
+                        <button type="button" class="edit-product-button" data-edit-idx="${idx}">แก้ไขหมายเหตุ</button>
                         <div class="quantity-control">
-                            <button data-quantity="${food.id}" data-amount="-1">-</button>
+                            <button type="button" data-quantity-idx="${idx}" data-amount="-1">-</button>
                             <span>${item.quantity}</span>
-                            <button data-quantity="${food.id}" data-amount="1">+</button>
+                            <button type="button" data-quantity-idx="${idx}" data-amount="1">+</button>
                         </div>
                     </div>
                 </div>
-                <div class="order-product-price">${formatPrice(food.price * item.quantity)}</div>
+                <div class="order-product-price">${formatPrice(unitPrice * item.quantity)}</div>
             </div>
         `;
     }).join("");
@@ -94,10 +98,10 @@ function renderPrice() {
 function renderPopularFoods() {
     document.getElementById("popularOrderGrid").innerHTML = foods.filter(f => f.popular).map(food => `
         <div class="popular-order-item">
-            <div class="food-emoji">${food.emoji}</div>
+            <div class="food-emoji">${food.emoji || "🍽️"}</div>
             <h4>${food.name}</h4>
             <p>${formatPrice(food.price)}</p>
-            <button data-add="${food.id}">+ เพิ่ม</button>
+            <button type="button" data-add="${food.id}">+ เพิ่ม</button>
         </div>
     `).join("");
 }
@@ -122,13 +126,14 @@ function renderCartCount() {
 }
 
 document.addEventListener("click", e => {
-    const qtyBtn = e.target.closest("[data-quantity]");
+    const qtyBtn = e.target.closest("[data-quantity-idx]");
     if (qtyBtn) {
-        const item = cart.find(p => p.id === Number(qtyBtn.dataset.quantity));
+        const idx = Number(qtyBtn.dataset.quantityIdx);
+        const item = cart[idx];
         if (!item) return;
         item.quantity += Number(qtyBtn.dataset.amount);
         if (item.quantity <= 0) {
-            if (confirm("ต้องการนำเมนูนี้ออกจากตะกร้าหรือไม่?")) cart = cart.filter(p => p.id !== item.id);
+            if (confirm("ต้องการนำเมนูนี้ออกจากตะกร้าหรือไม่?")) cart.splice(idx, 1);
             else item.quantity = 1;
         }
         saveCart();
@@ -139,16 +144,15 @@ document.addEventListener("click", e => {
     if (addBtn) {
         const food = getFood(addBtn.dataset.add);
         if (!food) return;
-        const item = cart.find(p => p.id === food.id);
-        if (item) item.quantity++;
-        else cart.push({ id: food.id, quantity: 1 });
+        cart.push({ id: food.id, quantity: 1, selectedOptions: [], note: "" });
         saveCart();
         renderOrder();
     }
 
-    const editBtn = e.target.closest("[data-edit]");
+    const editBtn = e.target.closest("[data-edit-idx]");
     if (editBtn) {
-        const item = cart.find(p => p.id === Number(editBtn.dataset.edit));
+        const idx = Number(editBtn.dataset.editIdx);
+        const item = cart[idx];
         if (!item) return;
         const note = prompt("กรอกหมายเหตุสำหรับเมนูนี้", item.note || "");
         if (note === null) return;
@@ -192,7 +196,17 @@ document.getElementById("confirmOrder").addEventListener("click", async () => {
         date: new Date().toLocaleString("th-TH"),
         customer: address,
         paymentMethod: selectedPayment,
-        items: cart.map(item => ({ ...getFood(item.id), quantity: item.quantity, note: item.note || "" })),
+        items: cart.map(item => {
+            const food = getFood(item.id);
+            return {
+                id: food.id,
+                name: food.name,
+                price: getUnitPrice(food, item),
+                quantity: item.quantity,
+                selectedOptions: item.selectedOptions || [],
+                note: item.note || ""
+            };
+        }),
         subtotal,
         shipping: SHIPPING_FEE,
         total
