@@ -316,7 +316,7 @@ function setAuthMode(mode) {
     document.getElementById("authTitle").textContent = mode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
     document.getElementById("authSubmit").textContent = mode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก";
     document.getElementById("authName").style.display = mode === "register" ? "block" : "none";
-    document.getElementById("authName").required = mode === "register";
+    document.getElementById("authName").required = false;
     document.getElementById("tabLogin").classList.toggle("active", mode === "login");
     document.getElementById("tabRegister").classList.toggle("active", mode === "register");
 }
@@ -419,7 +419,7 @@ document.getElementById("accountBtn").addEventListener("click", () => {
         return;
     }
     if (currentUser) {
-        if (confirm(`ออกจากระบบบัญชี ${currentUser.email}?`)) {
+        if (confirm(`ออกจากระบบบัญชี ${currentUser.username || currentUser.name}?`)) {
             authToken = "";
             currentUser = null;
             localStorage.removeItem("tamSangToken");
@@ -441,7 +441,7 @@ document.getElementById("authForm").addEventListener("submit", async e => {
     if (!API_BASE) return alert("กรุณาตั้งค่า API_BASE_URL ใน config.js ก่อน");
     const endpoint = authMode === "login" ? "/api/auth/login" : "/api/auth/register";
     const body = {
-        email: document.getElementById("authEmail").value.trim(),
+        username: document.getElementById("authUsername").value.trim(),
         password: document.getElementById("authPassword").value,
         ...(authMode === "register" ? { name: document.getElementById("authName").value.trim() } : {})
     };
