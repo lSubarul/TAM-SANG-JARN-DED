@@ -1,5 +1,13 @@
 const mongoose = require("mongoose");
 
+const optionItemSchema = new mongoose.Schema(
+    {
+        label: { type: String, required: true, trim: true },
+        price: { type: Number, default: 0, min: 0 }
+    },
+    { _id: false }
+);
+
 const foodSchema = new mongoose.Schema(
     {
         id: { type: Number, required: true, unique: true },
@@ -9,7 +17,8 @@ const foodSchema = new mongoose.Schema(
         category: { type: String, required: true, trim: true },
         emoji: { type: String, default: "🍽️" },
         image: { type: String, default: "" },
-        popular: { type: Boolean, default: false }
+        popular: { type: Boolean, default: false },
+        options: { type: [optionItemSchema], default: [] }
     },
     { timestamps: true }
 );
