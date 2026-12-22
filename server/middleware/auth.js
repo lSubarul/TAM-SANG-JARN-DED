@@ -1,7 +1,11 @@
 const crypto = require("crypto");
+const User = require("../models/User");
 
 const SECRET = process.env.AUTH_SECRET || (process.env.NODE_ENV === "production" ? "" : "tam-sang-local-development-only");
 if (!SECRET) throw new Error("AUTH_SECRET must be configured in production.");
+if (process.env.NODE_ENV === "production" && Buffer.byteLength(SECRET, "utf8") < 32) {
+    throw new Error("AUTH_SECRET must be at least 32 bytes in production.");
+}
 
 function hashPassword(password) {
     const salt = crypto.randomBytes(16).toString("hex");
@@ -10,6 +14,7 @@ function hashPassword(password) {
 }
 
 function verifyPassword(password, storedHash) {
+    if (typeof password !== "string" || password.length > 128) return false;
     const [salt, key] = String(storedHash || "").split(":");
     if (!salt || !key) return false;
     const derived = crypto.scryptSync(password, salt, 64);
@@ -42,13 +47,35 @@ function verifyToken(token) {
     }
 }
 
-function requireAuth(req, res, next) {
+async function optionalAuth(req, res, next) {
     const authHeader = req.headers.authorization || "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-    const user = verifyToken(token);
-    if (!user) return res.status(401).json({ message: "กรุณาเข้าสู่ระบบก่อน" });
-    req.user = user;
-    next();
+    const payload = verifyToken(token);
+    if (!payload?.id) return next();
+    try {
+        const user = await User.findById(payload.id).select("_id username name role");
+        if (user) req.user = { id: String(user._id), username: user.username, name: user.name, role: user.role };
+        return next();
+    } catch (error) {
+        return res.status(503).json({ message: "ตรวจสอบบัญชีผู้ใช้ไม่ได้ กรุณาลองใหม่" });
+    }
+}
+
+async function requireAuth(req, res, next) {
+    const authHeader = req.headers.authorization || "";
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    const payload = verifyToken(token);
+    if (!payload?.id) return res.status(401).json({ message: "กรุณาเข้าสู่ระบบก่อน" });
+    try {
+        // Read the current account from MongoDB so deleted users or changed
+        // roles do not keep access through an old, still-valid token.
+        const user = await User.findById(payload.id).select("_id username name role");
+        if (!user) return res.status(401).json({ message: "บัญชีนี้ไม่มีอยู่แล้ว กรุณาเข้าสู่ระบบใหม่" });
+        req.user = { id: String(user._id), username: user.username, name: user.name, role: user.role };
+        next();
+    } catch (error) {
+        res.status(503).json({ message: "ตรวจสอบบัญชีผู้ใช้ไม่ได้ กรุณาลองใหม่" });
+    }
 }
 
 function requireAdmin(req, res, next) {
@@ -58,4 +85,4 @@ function requireAdmin(req, res, next) {
     next();
 }
 
-module.exports = { hashPassword, verifyPassword, signToken, requireAuth, requireAdmin };
+module.exports = { hashPassword, verifyPassword, signToken, optionalAuth, requireAuth, requireAdmin };

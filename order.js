@@ -30,8 +30,13 @@ function escapeHTML(value) {
 let foods = [...FALLBACK_FOODS];
 let cart = readStoredJSON("tamSangCart", []);
 let address = readStoredJSON("tamSangAddress", {});
+if (!address || typeof address !== "object" || Array.isArray(address)) address = {};
 let selectedPayment = localStorage.getItem("tamSangPayment") || "";
-cart = Array.isArray(cart) ? cart.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.quantity) > 0).map(item => ({ ...item, id: Number(item.id), quantity: Math.min(99, Math.floor(Number(item.quantity))) })) : [];
+let editingOrderItemIndex = null;
+let orderAuthToken = localStorage.getItem("tamSangToken") || "";
+let orderCurrentUser = null;
+const orderAuthHeaders = () => ({ "Content-Type": "application/json", ...(orderAuthToken ? { Authorization: `Bearer ${orderAuthToken}` } : {}) });
+cart = Array.isArray(cart) ? cart.filter(item => item && Number.isSafeInteger(Number(item.id)) && Number(item.id) > 0 && Number(item.quantity) > 0).map(item => ({ ...item, id: Number(item.id), quantity: Math.max(1, Math.min(99, Math.floor(Number(item.quantity)))) })) : [];
 
 const saveCart = () => localStorage.setItem("tamSangCart", JSON.stringify(cart));
 const formatPrice = price => price.toLocaleString("th-TH") + " บาท";
@@ -58,6 +63,35 @@ async function loadFoodsFromAPI() {
         console.warn("Using fallback foods:", err.message);
     }
 }
+
+
+function openOrderEdit(index) {
+    const item = cart[index]; const food = item && getFood(item.id); if (!item || !food) return;
+    editingOrderItemIndex = index;
+    document.getElementById("orderEditTitle").textContent = `แก้ไข ${food.name}`;
+    document.getElementById("orderEditBasePrice").textContent = `ราคาเริ่มต้น ${formatPrice(Number(food.price) || 0)}`;
+    document.getElementById("orderEditNote").value = item.note || "";
+    const selected = new Set((item.selectedOptions || []).map(option => option.label));
+    const options = Array.isArray(food.options) ? food.options : [];
+    document.getElementById("orderEditOptions").innerHTML = options.length ? options.map(option => `
+      <label class="order-edit-option"><input type="checkbox" class="order-edit-option-check" value="${escapeHTML(option.label)}" ${selected.has(option.label) ? "checked" : ""}><span>${escapeHTML(option.label)}</span><strong>+${Number(option.price) || 0} บาท</strong></label>
+    `).join("") : '<p class="order-edit-no-options">เมนูนี้ไม่มีตัวเลือกเสริม</p>';
+    const modal = document.getElementById("orderEditModal"); modal.classList.add("show"); modal.setAttribute("aria-hidden", "false");
+}
+function closeOrderEdit() {
+    const modal = document.getElementById("orderEditModal"); modal.classList.remove("show"); modal.setAttribute("aria-hidden", "true"); editingOrderItemIndex = null;
+}
+document.getElementById("saveOrderEdit")?.addEventListener("click", () => {
+    const item = cart[editingOrderItemIndex]; if (!item) return closeOrderEdit();
+    const food = getFood(item.id); const selected = [...document.querySelectorAll(".order-edit-option-check:checked")].map(input => {
+      const option = (food.options || []).find(candidate => candidate.label === input.value); return option ? { label: option.label, price: Number(option.price) || 0 } : null;
+    }).filter(Boolean);
+    item.selectedOptions = selected; item.note = document.getElementById("orderEditNote").value.trim().slice(0,300);
+    saveCart(); closeOrderEdit(); renderOrder();
+});
+document.getElementById("closeOrderEdit")?.addEventListener("click", closeOrderEdit);
+document.getElementById("cancelOrderEdit")?.addEventListener("click", closeOrderEdit);
+document.getElementById("orderEditModal")?.addEventListener("click", event => { if (event.target.id === "orderEditModal") closeOrderEdit(); });
 
 function renderOrder() {
     const orderItems = document.getElementById("orderItems");
@@ -116,7 +150,7 @@ function renderPrice() {
 function renderPopularFoods() {
     document.getElementById("popularOrderGrid").innerHTML = foods.filter(f => f.popular).map(food => `
         <div class="popular-order-item">
-            <div class="food-emoji">${food.emoji || "🍽️"}</div>
+            <div class="food-emoji">${escapeHTML(food.emoji || "🍽️")}</div>
             <h4>${escapeHTML(food.name)}</h4>
             <p>${formatPrice(food.price)}</p>
             <button type="button" data-add="${food.id}">+ เพิ่ม</button>
@@ -149,7 +183,9 @@ document.addEventListener("click", e => {
         const idx = Number(qtyBtn.dataset.quantityIdx);
         const item = cart[idx];
         if (!item) return;
-        item.quantity += Number(qtyBtn.dataset.amount);
+        const delta = Number(qtyBtn.dataset.amount);
+        if (delta > 0 && item.quantity >= 99) return alert("สั่งเมนูนี้ได้สูงสุด 99 จานต่อรายการ");
+        item.quantity += delta;
         if (item.quantity <= 0) {
             if (confirm("ต้องการนำเมนูนี้ออกจากตะกร้าหรือไม่?")) cart.splice(idx, 1);
             else item.quantity = 1;
@@ -172,11 +208,7 @@ document.addEventListener("click", e => {
         const idx = Number(editBtn.dataset.editIdx);
         const item = cart[idx];
         if (!item) return;
-        const note = prompt("กรอกหมายเหตุสำหรับเมนูนี้", item.note || "");
-        if (note === null) return;
-        item.note = note.trim();
-        saveCart();
-        renderOrder();
+        openOrderEdit(idx);
     }
 });
 
@@ -184,8 +216,63 @@ document.addEventListener("click", e => {
 document.getElementById("mobileMenu")?.addEventListener("click", () => {
     document.getElementById("mainNav")?.classList.toggle("show");
 });
+async function syncOrderAccount() {
+    const button = document.getElementById("accountBtn");
+    const logout = document.getElementById("orderLogoutBtn");
+    if (!button) return;
+    orderCurrentUser = readStoredJSON("tamSangUser", null);
+    if (orderAuthToken && API_BASE) {
+        try {
+            const response = await fetch(`${API_BASE}/api/auth/me`, { headers: orderAuthHeaders() });
+            if (response.ok) {
+                const data = await response.json();
+                orderCurrentUser = data.user;
+                localStorage.setItem("tamSangUser", JSON.stringify(orderCurrentUser));
+            } else if (response.status === 401) {
+                orderAuthToken = ""; orderCurrentUser = null;
+                localStorage.removeItem("tamSangToken"); localStorage.removeItem("tamSangUser");
+            }
+        } catch (error) { console.warn("Session verification deferred:", error.message); }
+    }
+    if (orderCurrentUser && orderAuthToken) {
+        button.textContent = orderCurrentUser.role === "admin" ? `Admin · ${orderCurrentUser.name}` : `บัญชี · ${orderCurrentUser.name}`;
+        if (logout) logout.hidden = false;
+        loadMyOrders();
+    } else {
+        button.textContent = "เข้าสู่ระบบ";
+        if (logout) logout.hidden = true;
+    }
+}
+
+async function loadMyOrders() {
+    const section = document.getElementById("myOrdersSection");
+    const list = document.getElementById("myOrdersList");
+    if (!section || !list || !orderAuthToken || !API_BASE) return;
+    section.hidden = false;
+    list.innerHTML = '<p class="account-orders-muted">กำลังโหลดประวัติคำสั่งซื้อ...</p>';
+    try {
+        const response = await fetch(`${API_BASE}/api/orders/mine`, { headers: orderAuthHeaders() });
+        if (!response.ok) throw new Error(response.status === 401 ? "เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่" : "โหลดประวัติไม่สำเร็จ");
+        const orders = await response.json();
+        list.innerHTML = orders.length ? orders.map(order => `<article class="account-order-card"><div><strong>${escapeHTML(order.orderId)}</strong><small>${new Date(order.createdAt).toLocaleString("th-TH")}</small></div><span class="account-order-status">${escapeHTML(order.status || "pending")}</span><p>${(order.items || []).map(item => `${escapeHTML(item.name)} × ${Number(item.quantity) || 0}`).join(" · ")}</p><b>${formatPrice(Number(order.total) || 0)}</b></article>`).join("") : '<p class="account-orders-muted">ยังไม่มีประวัติคำสั่งซื้อจากบัญชีนี้</p>';
+    } catch (error) { list.innerHTML = `<p class="account-orders-muted">${escapeHTML(error.message)}</p>`; }
+}
+
 document.getElementById("accountBtn")?.addEventListener("click", () => {
-    window.location.href = "index.html";
+    if (orderCurrentUser && orderAuthToken) {
+        document.getElementById("myOrdersSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        loadMyOrders();
+    } else window.location.href = "index.html#login";
+});
+document.getElementById("orderLogoutBtn")?.addEventListener("click", () => {
+    localStorage.removeItem("tamSangToken"); localStorage.removeItem("tamSangUser");
+    orderAuthToken = ""; orderCurrentUser = null; syncOrderAccount();
+});
+window.addEventListener("storage", event => {
+    if (["tamSangToken", "tamSangUser"].includes(event.key)) {
+        orderAuthToken = localStorage.getItem("tamSangToken") || "";
+        syncOrderAccount();
+    }
 });
 
 document.getElementById("editAddress").addEventListener("click", () => document.getElementById("addressForm").classList.toggle("show"));
@@ -204,6 +291,9 @@ document.getElementById("saveAddress").addEventListener("click", () => {
 });
 
 document.getElementById("confirmOrder").addEventListener("click", async () => {
+    const confirmButton = document.getElementById("confirmOrder");
+    if (confirmButton.disabled) return;
+    if (!API_BASE) return alert("ระบบสั่งซื้อยังไม่ได้เชื่อมต่อ Server กรุณาติดต่อผู้ดูแลร้าน");
     if (!cart.length) return alert("ไม่มีสินค้าในตะกร้า");
     if (!address.name || !address.phone || !address.address) {
         alert("กรุณาเพิ่มที่อยู่จัดส่งก่อน");
@@ -239,29 +329,33 @@ document.getElementById("confirmOrder").addEventListener("click", async () => {
         total
     };
 
+    confirmButton.disabled = true;
+    confirmButton.textContent = "กำลังบันทึกคำสั่งซื้อ...";
     try {
-        if (API_BASE) {
-            const res = await fetch(`${API_BASE}/api/orders`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(order)
-            });
-            const result = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(result.message || "บันทึกคำสั่งซื้อไม่สำเร็จ");
-            order.orderId = result.orderId || order.orderId;
-            order.subtotal = Number(result.subtotal ?? order.subtotal);
-            order.shipping = Number(result.shipping ?? order.shipping);
-            order.total = Number(result.total ?? order.total);
-        }
+        const res = await fetch(`${API_BASE}/api/orders`, {
+            method: "POST",
+            headers: orderAuthHeaders(),
+            body: JSON.stringify(order)
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(result.message || "บันทึกคำสั่งซื้อไม่สำเร็จ");
+        order.orderId = result.orderId || order.orderId;
+        order.subtotal = Number(result.subtotal ?? order.subtotal);
+        order.shipping = Number(result.shipping ?? order.shipping);
+        order.total = Number(result.total ?? order.total);
+        order.items = result.order?.items || order.items;
         localStorage.setItem("tamSangLastOrder", JSON.stringify(order));
         cart = [];
         saveCart();
         localStorage.removeItem("tamSangPayment");
-        alert(`สั่งซื้อสำเร็จ!\nหมายเลขคำสั่งซื้อ: ${order.orderId}\nยอดชำระทั้งหมด: ${formatPrice(total)}`);
+        alert(`สั่งซื้อสำเร็จ!\nหมายเลขคำสั่งซื้อ: ${order.orderId}\nยอดชำระทั้งหมด: ${formatPrice(order.total)}`);
         window.location.href = "index.html";
     } catch (err) {
         alert("ส่งคำสั่งซื้อไม่สำเร็จ: " + err.message);
+    } finally {
+        confirmButton.disabled = false;
+        confirmButton.textContent = "ยืนยันคำสั่งซื้อ";
     }
 });
 
-loadFoodsFromAPI().then(renderOrder).catch(error => { console.error(error); renderOrder(); });
+loadFoodsFromAPI().then(() => { renderOrder(); return syncOrderAccount(); }).catch(error => { console.error(error); renderOrder(); syncOrderAccount(); });

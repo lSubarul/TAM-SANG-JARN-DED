@@ -3,8 +3,9 @@ function readStoredJSON(key, fallback) {
     catch (error) { localStorage.removeItem(key); return fallback; }
 }
 const savedPayment = localStorage.getItem("tamSangPayment");
-const cartItems = readStoredJSON("tamSangCart", []);
-if (!Array.isArray(cartItems) || cartItems.length === 0) {
+const storedCart = readStoredJSON("tamSangCart", []);
+const cartItems = Array.isArray(storedCart) ? storedCart : [];
+if (cartItems.length === 0) {
     alert("ตะกร้าของคุณยังว่าง กรุณาเลือกอาหารก่อน");
     window.location.replace("index.html#menu");
 }
@@ -28,4 +29,4 @@ langSelect.value = localStorage.getItem("tamSangLanguage") || "th";
 langSelect.addEventListener("change", e => localStorage.setItem("tamSangLanguage", e.target.value));
 
 const cart = cartItems;
-document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + (Number(item?.quantity) || 0), 0);

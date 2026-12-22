@@ -6,6 +6,7 @@
     <title>สรุปคำสั่งซื้อ | TAM SANG JARN DED</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="order.css">
+    <link rel="stylesheet" href="payment.css">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -26,7 +27,8 @@
                 <option value="th">TH</option>
                 <option value="en">EN</option>
             </select>
-            <button class="cart-button" id="accountBtn">เข้าสู่ระบบ</button>
+            <button class="cart-button" id="accountBtn">กำลังตรวจสอบบัญชี...</button>
+            <button class="cart-button" id="orderLogoutBtn" type="button" hidden>ออกจากระบบ</button>
             <a href="order.html" class="cart-button order-cart-button">ตะกร้า <span id="cartCount">0</span></a>
         </div>
     </div>
@@ -82,6 +84,17 @@
         </div>
     </div>
 </main>
+
+<div class="order-edit-overlay" id="orderEditModal" aria-hidden="true">
+  <section class="order-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="orderEditTitle">
+    <button type="button" class="order-edit-close" id="closeOrderEdit" aria-label="ปิด">×</button>
+    <span class="order-edit-eyebrow">ปรับแต่งรายการอาหาร</span><h2 id="orderEditTitle">แก้ไขรายการ</h2><p id="orderEditBasePrice" class="order-edit-base"></p>
+    <div id="orderEditOptions" class="order-edit-options"></div>
+    <label class="order-edit-note-label" for="orderEditNote">หมายเหตุถึงร้าน <small>ไม่บังคับ · เช่น แยกน้ำแข็ง ไม่ใส่ผัก</small></label>
+    <textarea id="orderEditNote" rows="3" maxlength="300" placeholder="พิมพ์คำขอเพิ่มเติม..."></textarea>
+    <div class="order-edit-footer"><button type="button" class="back-payment-button" id="cancelOrderEdit">ยกเลิก</button><button type="button" class="main-button" id="saveOrderEdit">บันทึกการเปลี่ยนแปลง</button></div>
+  </section>
+</div>
 
 <footer>
     <div class="copyright">© 2026 TAM SANG JARN DED. All Rights Reserved.</div>
