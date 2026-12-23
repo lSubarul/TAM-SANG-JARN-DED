@@ -18,11 +18,11 @@
             <button class="menu-toggle navbar-toggler" id="mobileMenu" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <nav class="navbar-nav mx-auto">
-                    <a class="nav-link" href="index.html#home">หน้าแรก</a>
-                    <a class="nav-link" href="index.html#popular">เมนูยอดนิยม</a>
-                    <a class="nav-link" href="index.html#menu">เมนูอาหาร</a>
-                    <a class="nav-link" href="index.html#about">เกี่ยวกับเรา</a>
-                    <a class="nav-link" href="index.html#reviews">รีวิว</a>
+                    <a class="nav-link" href="index.html#home" data-i18n="home">หน้าแรก</a>
+                    <a class="nav-link" href="index.html#popular" data-i18n="popular">เมนูยอดนิยม</a>
+                    <a class="nav-link" href="index.html#menu" data-i18n="menu">เมนูอาหาร</a>
+                    <a class="nav-link" href="index.html#about" data-i18n="about">เกี่ยวกับเรา</a>
+                    <a class="nav-link" href="index.html#reviews" data-i18n="reviews">รีวิว</a>
                 </nav>
             </div>
             <div class="nav-actions">
@@ -31,7 +31,7 @@
                     <option value="en">EN</option>
                 </select>
                 <button class="cart-button" id="accountBtn">เข้าสู่ระบบ</button>
-                <a href="order.html" class="cart-button">ตะกร้า <span id="cartCount">0</span></a>
+                <a href="order.html" class="cart-button"><span data-i18n="cart">ตะกร้า</span> <span id="cartCount">0</span></a>
             </div>
         </div>
     </nav>
@@ -40,9 +40,9 @@
 <main class="payment-page">
     <div class="container">
         <div class="payment-header">
-            <a href="order.html">← กลับหน้าสรุปคำสั่งซื้อ</a>
-            <h2>เลือกวิธีชำระเงิน</h2>
-            <p>กรุณาเลือกช่องทางการชำระเงินที่ต้องการ</p>
+            <a href="order.html" data-i18n="return">← กลับหน้าสรุปคำสั่งซื้อ</a>
+            <h2 data-i18n="title">เลือกวิธีชำระเงิน</h2>
+            <p data-i18n="description">กรุณาเลือกช่องทางการชำระเงินที่ต้องการ</p>
         </div>
 
         <div class="payment-options">
@@ -50,7 +50,7 @@
                 <input type="radio" name="paymentMethod" value="เงินสดปลายทาง">
                 <div class="payment-card-content">
                     <div class="payment-icon">💵</div>
-                    <div><h3>เงินสดปลายทาง</h3><p>ชำระเงินเมื่อได้รับอาหาร</p></div>
+                    <div><h3 data-i18n="cod">เงินสดปลายทาง</h3><p data-i18n="codDesc">ชำระเงินเมื่อได้รับอาหาร</p></div>
                     <span class="payment-check">✓</span>
                 </div>
             </label>
@@ -58,7 +58,7 @@
                 <input type="radio" name="paymentMethod" value="โอนเงินผ่านธนาคาร">
                 <div class="payment-card-content">
                     <div class="payment-icon">🏦</div>
-                    <div><h3>โอนเงินผ่านธนาคาร</h3><p>ชำระเงินผ่านบัญชีธนาคาร</p></div>
+                    <div><h3 data-i18n="bank">โอนเงินผ่านธนาคาร</h3><p data-i18n="bankDesc">ชำระเงินผ่านบัญชีธนาคาร</p></div>
                     <span class="payment-check">✓</span>
                 </div>
             </label>
@@ -66,15 +66,15 @@
                 <input type="radio" name="paymentMethod" value="PromptPay">
                 <div class="payment-card-content">
                     <div class="payment-icon">📱</div>
-                    <div><h3>PromptPay</h3><p>ชำระเงินผ่าน QR Code</p></div>
+                    <div><h3 data-i18n="promptpay">PromptPay</h3><p data-i18n="promptpayDesc">ชำระเงินผ่าน QR Code</p></div>
                     <span class="payment-check">✓</span>
                 </div>
             </label>
         </div>
 
         <div class="payment-actions">
-            <button type="button" class="back-payment-button" id="backPayment">ย้อนกลับ</button>
-            <button type="button" class="main-button" id="savePayment">ยืนยันวิธีชำระเงิน</button>
+            <button type="button" class="back-payment-button" id="backPayment" data-i18n="back">ย้อนกลับ</button>
+            <button type="button" class="main-button" id="savePayment" data-i18n="save">ยืนยันวิธีชำระเงิน</button>
         </div>
     </div>
 </main>

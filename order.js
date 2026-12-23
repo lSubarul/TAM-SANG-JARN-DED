@@ -13,6 +13,22 @@ const FALLBACK_FOODS = [
 const API_BASE = (window.APP_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
 const SHIPPING_FEE = 20;
 
+const ORDER_TRANSLATIONS = {
+ th:{home:"หน้าแรก",popular:"เมนูยอดนิยม",menu:"เมนูอาหาร",about:"เกี่ยวกับเรา",reviews:"รีวิว",login:"เข้าสู่ระบบ",logout:"ออกจากระบบ",cart:"ตะกร้า",orderTitle:"รายการอาหารที่สั่ง",addMore:"+ สั่งอาหารเพิ่ม",deliveryAddress:"ที่อยู่จัดส่ง",edit:"แก้ไข",summary:"สรุปคำสั่งซื้อ",foodSubtotal:"ยอดรวมอาหาร",shipping:"ค่าจัดส่ง",discount:"ส่วนลด",grandTotal:"ยอดชำระสุทธิ",paymentMethod:"วิธีชำระเงิน",choosePayment:"เลือกวิธีชำระเงิน →",payWith:"ชำระโดย",confirmOrder:"ยืนยันคำสั่งซื้อ",recipient:"ชื่อผู้รับ",phone:"เบอร์โทรศัพท์",address:"ที่อยู่จัดส่ง",saveAddress:"บันทึกที่อยู่",currency:"บาท",items:"รายการ",perPlate:"/ จาน",options:"ตัวเลือก",note:"หมายเหตุ",editNote:"แก้ไขรายการ",add:"+ เพิ่ม",noAddress:"กรุณาเพิ่มที่อยู่จัดส่ง",notSelected:ot("notSelected"),editTitle:"แก้ไข",basePrice:"ราคาเริ่มต้น",noOptions:"เมนูนี้ไม่มีตัวเลือกเสริม",saveChanges:"บันทึกการเปลี่ยนแปลง",cancel:"ยกเลิก"},
+ en:{home:"Home",popular:"Popular",menu:"Menu",about:"About Us",reviews:"Reviews",login:"Login",logout:"Logout",cart:"Cart",orderTitle:"Your Order",addMore:"+ Add More Items",deliveryAddress:"Delivery Address",edit:"Edit",summary:"Order Summary",foodSubtotal:"Food Subtotal",shipping:"Delivery Fee",discount:"Discount",grandTotal:"Grand Total",paymentMethod:"Payment Method",choosePayment:"Choose Payment →",payWith:"Pay with",confirmOrder:"Place Order",recipient:"Recipient name",phone:"Phone number",address:"Delivery address",saveAddress:"Save Address",currency:"THB",items:"items",perPlate:"/ plate",options:"Options",note:"Note",editNote:"Edit Item",add:"+ Add",noAddress:"Please add a delivery address",notSelected:"Not selected",editTitle:"Edit",basePrice:"Base price",noOptions:"No extra options for this item",saveChanges:"Save Changes",cancel:"Cancel"}
+};
+let orderLanguage = ["th","en"].includes(localStorage.getItem("tamSangLanguage")) ? localStorage.getItem("tamSangLanguage") : "th";
+const ot = key => ORDER_TRANSLATIONS[orderLanguage][key] || ORDER_TRANSLATIONS.th[key] || key;
+function changeOrderLanguage(language) {
+ orderLanguage = ORDER_TRANSLATIONS[language] ? language : "th";
+ localStorage.setItem("tamSangLanguage", orderLanguage); document.documentElement.lang = orderLanguage;
+ document.querySelectorAll("[data-i18n]").forEach(el => { const value=ot(el.dataset.i18n); if(value) el.textContent=value; });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder=ot(el.dataset.i18nPlaceholder); });
+ const select=document.getElementById("languageSelect"); if(select) select.value=orderLanguage;
+ renderOrder(); renderAddress(); renderPayment();
+}
+
+
 function readStoredJSON(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -39,8 +55,9 @@ const orderAuthHeaders = () => ({ "Content-Type": "application/json", ...(orderA
 cart = Array.isArray(cart) ? cart.filter(item => item && Number.isSafeInteger(Number(item.id)) && Number(item.id) > 0 && Number(item.quantity) > 0).map(item => ({ ...item, id: Number(item.id), quantity: Math.max(1, Math.min(99, Math.floor(Number(item.quantity)))) })) : [];
 
 const saveCart = () => localStorage.setItem("tamSangCart", JSON.stringify(cart));
-const formatPrice = price => price.toLocaleString("th-TH") + " บาท";
+const formatPrice = price => price.toLocaleString(orderLanguage === "en" ? "en-US" : "th-TH") + " " + ot("currency");
 const getFood = id => foods.find(food => food.id === Number(id));
+const getFoodDisplayName = food => orderLanguage === "en" && food?.nameEn ? food.nameEn : (food?.name || "");
 const getUnitPrice = (food, item) => Number(food.price || 0) + (item.selectedOptions || []).reduce((sum, selected) => {
     const trustedOption = (food.options || []).find(option => option.label === selected.label);
     return sum + (trustedOption ? Number(trustedOption.price) || 0 : 0);
@@ -68,14 +85,14 @@ async function loadFoodsFromAPI() {
 function openOrderEdit(index) {
     const item = cart[index]; const food = item && getFood(item.id); if (!item || !food) return;
     editingOrderItemIndex = index;
-    document.getElementById("orderEditTitle").textContent = `แก้ไข ${food.name}`;
-    document.getElementById("orderEditBasePrice").textContent = `ราคาเริ่มต้น ${formatPrice(Number(food.price) || 0)}`;
+    document.getElementById("orderEditTitle").textContent = `${ot("editTitle")} ${orderLanguage === "en" && food.nameEn ? food.nameEn : food.name}`;
+    document.getElementById("orderEditBasePrice").textContent = `${ot("basePrice")} ${formatPrice(Number(food.price) || 0)}`;
     document.getElementById("orderEditNote").value = item.note || "";
     const selected = new Set((item.selectedOptions || []).map(option => option.label));
     const options = Array.isArray(food.options) ? food.options : [];
     document.getElementById("orderEditOptions").innerHTML = options.length ? options.map(option => `
-      <label class="order-edit-option"><input type="checkbox" class="order-edit-option-check" value="${escapeHTML(option.label)}" ${selected.has(option.label) ? "checked" : ""}><span>${escapeHTML(option.label)}</span><strong>+${Number(option.price) || 0} บาท</strong></label>
-    `).join("") : '<p class="order-edit-no-options">เมนูนี้ไม่มีตัวเลือกเสริม</p>';
+      <label class="order-edit-option"><input type="checkbox" class="order-edit-option-check" value="${escapeHTML(option.label)}" ${selected.has(option.label) ? "checked" : ""}><span>${escapeHTML(option.label)}</span><strong>+${formatPrice(Number(option.price) || 0)}</strong></label>
+    `).join("") : `<p class="order-edit-no-options">${ot("noOptions")}</p>`;
     const modal = document.getElementById("orderEditModal"); modal.classList.add("show"); modal.setAttribute("aria-hidden", "false");
 }
 function closeOrderEdit() {
@@ -110,14 +127,14 @@ function renderOrder() {
         const optText = (item.selectedOptions || []).map(o => `+${escapeHTML(o.label)} (${Number(o.price) || 0})`).join(", ");
         return `
             <div class="order-product">
-                <div class="order-product-image">${food.image && /^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(food.image) ? `<img loading="lazy" src="${escapeHTML(food.image)}" alt="${escapeHTML(food.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:5px;">` : escapeHTML(food.emoji || "🍽️")}</div>
+                <div class="order-product-image">${food.image && /^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(food.image) ? `<img loading="lazy" src="${escapeHTML(food.image)}" alt="${escapeHTML(getFoodDisplayName(food))}" style="width:100%;height:100%;object-fit:cover;border-radius:5px;">` : escapeHTML(food.emoji || "🍽️")}</div>
                 <div class="order-product-info">
-                    <h3>${escapeHTML(food.name)}</h3>
+                    <h3>${escapeHTML(getFoodDisplayName(food))}</h3>
                     <p>${formatPrice(unitPrice)} / จาน</p>
-                    ${optText ? `<p>ตัวเลือก: ${optText}</p>` : ""}
-                    ${item.note ? `<p>หมายเหตุ: ${escapeHTML(item.note)}</p>` : ""}
+                    ${optText ? `<p>${ot("options")}: ${optText}</p>` : ""}
+                    ${item.note ? `<p>${ot("note")}: ${escapeHTML(item.note)}</p>` : ""}
                     <div class="order-product-actions">
-                        <button type="button" class="edit-product-button" data-edit-idx="${idx}">แก้ไขหมายเหตุ</button>
+                        <button type="button" class="edit-product-button" data-edit-idx="${idx}">${ot("editNote")}</button>
                         <div class="quantity-control">
                             <button type="button" data-quantity-idx="${idx}" data-amount="-1">-</button>
                             <span>${item.quantity}</span>
@@ -130,7 +147,7 @@ function renderOrder() {
         `;
     }).join("");
 
-    document.getElementById("orderItemCount").textContent = `${getItemCount()} รายการ`;
+    document.getElementById("orderItemCount").textContent = `${getItemCount()} ${ot("items")}`;
     renderPrice();
     renderPopularFoods();
     renderAddress();
@@ -154,15 +171,15 @@ function renderPopularFoods() {
     grid.innerHTML = foods.filter(food => food.popular).map(food => {
         const hasImage = typeof food.image === "string" && /^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(food.image);
         const media = hasImage
-            ? `<img loading="lazy" src="${escapeHTML(food.image)}" alt="${escapeHTML(food.name)}" class="popular-order-photo">`
+            ? `<img loading="lazy" src="${escapeHTML(food.image)}" alt="${escapeHTML(getFoodDisplayName(food))}" class="popular-order-photo">`
             : `<span class="popular-order-emoji">${escapeHTML(food.emoji || "🍽️")}</span>`;
 
         return `
             <div class="popular-order-item">
                 <div class="popular-order-media">${media}</div>
-                <h4>${escapeHTML(food.name)}</h4>
+                <h4>${escapeHTML(getFoodDisplayName(food))}</h4>
                 <p>${formatPrice(Number(food.price) || 0)}</p>
-                <button type="button" data-add="${food.id}">+ เพิ่ม</button>
+                <button type="button" data-add="${food.id}">${ot("add")}</button>
             </div>
         `;
     }).join("");
@@ -172,14 +189,14 @@ function renderAddress() {
     const display = document.getElementById("addressDisplay");
     display.innerHTML = (address.name && address.phone && address.address)
         ? `<strong>${escapeHTML(address.name)}</strong><p>${escapeHTML(address.phone)}</p><p>${escapeHTML(address.address)}</p>`
-        : "<p>กรุณาเพิ่มที่อยู่จัดส่ง</p>";
+        : `<p>${ot("noAddress")}</p>`;
     document.getElementById("customerName").value = address.name || "";
     document.getElementById("customerPhone").value = address.phone || "";
     document.getElementById("customerAddress").value = address.address || "";
 }
 
 function renderPayment() {
-    document.getElementById("selectedPayment").textContent = selectedPayment || "ยังไม่ได้เลือก";
+    document.getElementById("selectedPayment").textContent = selectedPayment || ot("notSelected");
 }
 
 function renderCartCount() {
@@ -222,6 +239,8 @@ document.addEventListener("click", e => {
     }
 });
 
+
+document.getElementById("languageSelect")?.addEventListener("change", e => changeOrderLanguage(e.target.value));
 
 document.getElementById("mobileMenu")?.addEventListener("click", () => {
     document.getElementById("mainNav")?.classList.toggle("show");
@@ -368,4 +387,5 @@ document.getElementById("confirmOrder").addEventListener("click", async () => {
     }
 });
 
+changeOrderLanguage(orderLanguage);
 loadFoodsFromAPI().then(() => { renderOrder(); return syncOrderAccount(); }).catch(error => { console.error(error); renderOrder(); syncOrderAccount(); });
