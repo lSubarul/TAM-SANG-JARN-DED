@@ -16,11 +16,11 @@
         <a href="index.html" class="logo">TAM SANG <span>JARN DED.</span></a>
         <button class="menu-toggle" id="mobileMenu" type="button" aria-label="Toggle navigation">☰</button>
         <nav class="main-nav" id="mainNav">
-            <a href="index.html#home">หน้าแรก</a>
-            <a href="index.html#popular">เมนูยอดนิยม</a>
-            <a href="index.html#menu">เมนูอาหาร</a>
-            <a href="index.html#about">เกี่ยวกับเรา</a>
-            <a href="index.html#reviews">รีวิว</a>
+            <a href="index.html#home" data-i18n="home">หน้าแรก</a>
+            <a href="index.html#popular" data-i18n="popular">เมนูยอดนิยม</a>
+            <a href="index.html#menu" data-i18n="menu">เมนูอาหาร</a>
+            <a href="index.html#about" data-i18n="about">เกี่ยวกับเรา</a>
+            <a href="index.html#reviews" data-i18n="reviews">รีวิว</a>
         </nav>
         <div class="nav-actions">
             <select id="languageSelect" aria-label="Select language">
@@ -28,8 +28,8 @@
                 <option value="en">EN</option>
             </select>
             <button class="cart-button" id="accountBtn">กำลังตรวจสอบบัญชี...</button>
-            <button class="cart-button" id="orderLogoutBtn" type="button" hidden>ออกจากระบบ</button>
-            <a href="order.html" class="cart-button order-cart-button">ตะกร้า <span id="cartCount">0</span></a>
+            <button class="cart-button" id="orderLogoutBtn" type="button" hidden data-i18n="logout">ออกจากระบบ</button>
+            <a href="order.html" class="cart-button order-cart-button"><span data-i18n="cart">ตะกร้า</span> <span id="cartCount">0</span></a>
         </div>
     </div>
 </header>
@@ -39,8 +39,8 @@
         <div class="order-layout">
             <section class="order-left">
                 <div class="order-top">
-                    <h2>รายการอาหารที่สั่ง</h2>
-                    <a href="index.html#menu" class="add-more-button">+ สั่งอาหารเพิ่ม</a>
+                    <h2 data-i18n="orderTitle">รายการอาหารที่สั่ง</h2>
+                    <a href="index.html#menu" class="add-more-button" data-i18n="addMore">+ สั่งอาหารเพิ่ม</a>
                 </div>
 
                 <div class="order-items-box">
@@ -49,7 +49,7 @@
                 </div>
 
                 <section class="popular-order-box">
-                    <h3>เมนูยอดนิยม</h3>
+                    <h3 data-i18n="popular">เมนูยอดนิยม</h3>
                     <div id="popularOrderGrid"></div>
                 </section>
             </section>
@@ -57,29 +57,29 @@
             <aside class="order-right">
                 <section class="delivery-box">
                     <div class="box-heading">
-                        <h3>ที่อยู่จัดส่ง</h3>
-                        <button id="editAddress" type="button">แก้ไข</button>
+                        <h3 data-i18n="deliveryAddress">ที่อยู่จัดส่ง</h3>
+                        <button id="editAddress" type="button" data-i18n="edit">แก้ไข</button>
                     </div>
                     <div id="addressDisplay"><p>กรุณาเพิ่มที่อยู่จัดส่ง</p></div>
                     <div id="addressForm" class="address-form">
-                        <input type="text" id="customerName" placeholder="ชื่อผู้รับ">
-                        <input type="tel" id="customerPhone" placeholder="เบอร์โทรศัพท์">
-                        <textarea id="customerAddress" placeholder="ที่อยู่จัดส่ง"></textarea>
-                        <button id="saveAddress" type="button" class="main-button full-button">บันทึกที่อยู่</button>
+                        <input type="text" id="customerName" placeholder="ชื่อผู้รับ" data-i18n-placeholder="recipient">
+                        <input type="tel" id="customerPhone" placeholder="เบอร์โทรศัพท์" data-i18n-placeholder="phone">
+                        <textarea id="customerAddress" placeholder="ที่อยู่จัดส่ง" data-i18n-placeholder="address"></textarea>
+                        <button id="saveAddress" type="button" class="main-button full-button" data-i18n="saveAddress">บันทึกที่อยู่</button>
                     </div>
                 </section>
 
                 <section class="order-summary">
-                    <h3>สรุปคำสั่งซื้อ</h3>
-                    <div class="summary-line"><span>ยอดรวมอาหาร</span><strong id="orderSubtotal">0 บาท</strong></div>
-                    <div class="summary-line"><span>ค่าจัดส่ง</span><strong id="orderShipping">20 บาท</strong></div>
-                    <div class="summary-line"><span>ส่วนลด</span><strong id="orderDiscount">0 บาท</strong></div>
-                    <div class="summary-total"><span>ยอดชำระสุทธิ</span><strong id="orderTotal">0 บาท</strong></div>
-                    <div class="payment-choice"><span>วิธีชำระเงิน</span><a href="payment.html">เลือกวิธีชำระเงิน &gt;</a></div>
-                    <div class="payment-choice"><span>ชำระโดย</span><span id="selectedPayment">ยังไม่ได้เลือก</span></div>
+                    <h3 data-i18n="summary">สรุปคำสั่งซื้อ</h3>
+                    <div class="summary-line"><span data-i18n="foodSubtotal">ยอดรวมอาหาร</span><strong id="orderSubtotal">0 บาท</strong></div>
+                    <div class="summary-line"><span data-i18n="shipping">ค่าจัดส่ง</span><strong id="orderShipping">20 บาท</strong></div>
+                    <div class="summary-line"><span data-i18n="discount">ส่วนลด</span><strong id="orderDiscount">0 บาท</strong></div>
+                    <div class="summary-total"><span data-i18n="grandTotal">ยอดชำระสุทธิ</span><strong id="orderTotal">0 บาท</strong></div>
+                    <div class="payment-choice"><span data-i18n="paymentMethod">วิธีชำระเงิน</span><a href="payment.html" data-i18n="choosePayment">เลือกวิธีชำระเงิน &gt;</a></div>
+                    <div class="payment-choice"><span data-i18n="payWith">ชำระโดย</span><span id="selectedPayment">ยังไม่ได้เลือก</span></div>
                 </section>
 
-                <button type="button" class="main-button full-button" id="confirmOrder">ยืนยันคำสั่งซื้อ</button>
+                <button type="button" class="main-button full-button" id="confirmOrder" data-i18n="confirmOrder">ยืนยันคำสั่งซื้อ</button>
             </aside>
         </div>
     </div>
