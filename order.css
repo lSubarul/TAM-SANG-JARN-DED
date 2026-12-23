@@ -183,9 +183,28 @@
     text-align: center;
 }
 
-.popular-order-item .food-emoji {
-    font-size: 32px;
-    margin-bottom: 5px;
+.popular-order-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 9px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #fff4e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popular-order-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.popular-order-emoji {
+    font-size: 34px;
+    line-height: 1;
 }
 
 .popular-order-item h4 {

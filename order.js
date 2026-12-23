@@ -148,14 +148,24 @@ function renderPrice() {
 }
 
 function renderPopularFoods() {
-    document.getElementById("popularOrderGrid").innerHTML = foods.filter(f => f.popular).map(food => `
-        <div class="popular-order-item">
-            <div class="food-emoji">${escapeHTML(food.emoji || "🍽️")}</div>
-            <h4>${escapeHTML(food.name)}</h4>
-            <p>${formatPrice(food.price)}</p>
-            <button type="button" data-add="${food.id}">+ เพิ่ม</button>
-        </div>
-    `).join("");
+    const grid = document.getElementById("popularOrderGrid");
+    if (!grid) return;
+
+    grid.innerHTML = foods.filter(food => food.popular).map(food => {
+        const hasImage = typeof food.image === "string" && /^(https?:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(food.image);
+        const media = hasImage
+            ? `<img loading="lazy" src="${escapeHTML(food.image)}" alt="${escapeHTML(food.name)}" class="popular-order-photo">`
+            : `<span class="popular-order-emoji">${escapeHTML(food.emoji || "🍽️")}</span>`;
+
+        return `
+            <div class="popular-order-item">
+                <div class="popular-order-media">${media}</div>
+                <h4>${escapeHTML(food.name)}</h4>
+                <p>${formatPrice(Number(food.price) || 0)}</p>
+                <button type="button" data-add="${food.id}">+ เพิ่ม</button>
+            </div>
+        `;
+    }).join("");
 }
 
 function renderAddress() {
