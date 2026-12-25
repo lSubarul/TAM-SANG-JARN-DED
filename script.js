@@ -600,9 +600,9 @@ document.addEventListener("click", e => {
     }
 });
 
+// Open the full order page directly instead of showing the side cart panel.
 document.getElementById("cartButton").addEventListener("click", () => {
-    renderCart();
-    document.getElementById("cartOverlay").classList.add("show");
+    window.location.href = "order.html";
 });
 document.getElementById("checkoutBtn").addEventListener("click", () => {
     if (!cart.length) return alert(t("emptyCartAlert"));
